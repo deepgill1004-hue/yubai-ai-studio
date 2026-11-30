@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醫美廣告用語檢查器（免費）｜餘白 AI 營運室</title>
+<meta name="description" content="貼上醫美診所的貼文，自動標出保證療效、最、術前術後對比、優惠價這類常見醫療廣告紅線用語，並給可以改用的說法。免費、不用註冊，文字不會傳出你的瀏覽器。">
+<style>
+:root{--bg:#f6f1e9;--paper:#fffdf9;--ink:#2b2724;--sub:#6b625a;--line:#e3d9cb;--accent:#8a6d4b;--deep:#2d2825;--red:#a2482c;--redbg:#f6d5c8;--amb:#8a6410;--ambbg:#f5e5b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding:20px 0}header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;letter-spacing:.1em;color:var(--ink);text-decoration:none}nav a{color:var(--sub);text-decoration:none;margin-left:16px;font-size:15px}
+h1{font-size:34px;line-height:1.35;margin:30px 0 10px}.lead{color:var(--sub);font-size:17px;margin:0 0 22px}
+.panel{background:var(--paper);border-radius:20px;padding:22px;box-shadow:0 14px 34px -20px rgba(60,45,30,.4)}
+textarea{width:100%;min-height:180px;font:inherit;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;resize:vertical}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{display:inline-block;background:var(--deep);color:#fff;border:0;padding:10px 22px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.sum{margin:22px 0 10px;font-weight:700;font-size:18px}
+#out{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:60px}
+mark.r{background:var(--redbg);color:var(--red);border-radius:4px;padding:0 3px;cursor:help}
+mark.a{background:var(--ambbg);color:var(--amb);border-radius:4px;padding:0 3px;cursor:help}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-weight:600;font-size:14px}
+.lv{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}.lv.r{background:var(--redbg);color:var(--red)}.lv.a{background:var(--ambbg);color:var(--amb)}
+.cta{margin:40px 0 0;background:var(--deep);color:#f3eadc;border-radius:20px;padding:26px}
+.cta h2{margin:0 0 6px;font-size:22px}.cta p{margin:0 0 14px;color:#d9c4a5}.cta .btn{background:#d9c4a5;color:var(--deep)}
+.small{color:var(--sub);font-size:14px}
+footer{margin-top:48px;padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--sub)}
+@media (max-width:640px){h1{font-size:27px}nav{display:none}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../">餘白 AI 營運室</a><nav><a href="../shop.html">餘白小舖</a><a href="../">診所內容代營運</a></nav></div></header>
+<div class="wrap">
+  <h1 class="serif">醫美廣告用語檢查器</h1>
+  <p class="lead">貼上準備要發的貼文或廣告文案，按「檢查」。紅色是常見的醫療廣告紅線用語，黃色是容易被認定誇大、建議改寫的說法，表格會列出可以改用的寫法。檢查全部在你的瀏覽器裡進行，文字不會傳到任何地方。</p>
+  <div class="panel">
+    <textarea id="t" placeholder="把貼文貼在這裡…"></textarea>
+    <div class="bar"><button class="btn" id="go">檢查</button><button class="btn ghost" id="ex">放一段範例</button><span class="small" id="cnt"></span></div>
+    <div class="sum" id="sum"></div>
+    <div id="out" hidden></div>
+    <table id="tb" hidden><thead><tr><th>用語</th><th>等級</th><th>為什麼</th><th>可以改成</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="small">這個工具只比對常見用語，幫你在發文前先抓一輪；沒被標出來不代表一定合規。依據是醫療法第 85、86 條與衛福部醫療廣告相關規定的常見態樣，實際仍以主管機關認定為準。</p>
+  <div class="cta">
+    <h2 class="serif">每篇都要自己檢查，很累吧？</h2>
+    <p>餘白 AI 營運室幫診所做每月的圖文和短影音，每篇先過用語檢查、您審過才發。先用您網站上的公開資料做一份免費樣品。</p>
+    <a class="btn" href="../?utm_source=adcheck&utm_medium=tool&utm_campaign=clinic#apply">申請免費樣品</a>
+  </div>
+</div>
+<footer><div class="wrap">餘白 AI 營運室（個人工作室）｜<a href="../shop.html">餘白小舖</a>｜<a href="../terms.html">服務條款</a>｜<a href="../privacy.html">隱私權政策</a></div></footer>
+<script>
+// [正則, 等級 r/a, 為什麼, 可以改成]
+const RULES = [
+  ["保證(有效|見效|改善|成功|效果|滿意)?|包準|包你|一定(會|能|有效|見效|變)", "r", "保證療效：醫療效果因人而異，不能保證。", "「效果因人而異，需由醫師評估」"],
+  ["(一次|立即|馬上|當天|立刻)(見效|有感|變白|變瘦|改善|消失)|立竿見影", "r", "強調立即或必然的效果，屬誇大療效。", "「實際效果與恢復時間因人而異」"],
+  ["(百分之百|100\\s?%|百分百)(有效|安全|滿意|成功)?|零風險|無副作用|沒有副作用|無後遺症|完全安全|零失敗", "r", "宣稱沒有風險或副作用；任何醫療處置都有風險。", "「可能的副作用與風險，醫師會在療程前說明」"],
+  ["無痛|不痛|零痛感|完全不會痛", "a", "痛感因人而異，絕對化描述易被認定誇大。", "「多數人可以接受的不適感，會依需求評估麻醉方式」"],
+  ["根治|永久|永不復發|一勞永逸|斷根|徹底消除", "r", "宣稱根治或永久效果，屬誇大不實。", "「說明可能的維持時間與後續保養方式」"],
+  ["(全台|全國|全球|業界|亞洲)?(最(好|強|專業|便宜|有效|安全|頂級|新|先進|受歡迎)|第一|唯一|首創|頂尖|No\\.?\\s?1|冠軍)", "r", "「最、第一、唯一」等最高級或比較性用語，無法證明。", "具體描述事實，例如「醫師執業 10 年」「使用衛福部核准的儀器」"],
+  ["(術前|療程前|治療前)(術後|療程後|治療後)|前後(對比|對照|比較)|before\\s*(&|and|\\/)?\\s*after|對比照", "r", "治療前後對比照或描述，醫療廣告不得使用。", "改成說明療程原理、流程與術後照護"],
+  ["見證|親身(體驗|分享|經歷)|網友(推薦|好評|大推)|好評(如潮|不斷)|口碑(推薦|爆棚)|真實案例分享|素人(實測|心得)", "r", "病患見證、體驗分享，醫療廣告不得使用。", "改成醫師說明常見問題，或衛教內容"],
+  ["(名人|明星|網紅|藝人|醫師|專家)(推薦|愛用|指定|代言|都在打)", "r", "名人或他人推薦、代言療效。", "移除推薦說法，改成說明適合什麼狀況的人諮詢"],
+  ["優惠|特價|折扣|[0-9一二三四五六七八九]\\s?折|買\\s?[0-9一二三四五六七八九]\\s?送|贈送|免費(體驗|療程|施打|送)|限時|限量|團購|促銷|首購|破盤|下殺|殺價|早鳥|抽獎|現折|回饋金", "r", "以優惠、折扣、贈送招徠病患，醫療廣告不得使用。", "移除價格優惠，可寫「療程費用依評估結果，諮詢時說明」"],
+  ["NT\\$\\s?[0-9,]+|[0-9,]{3,}\\s?元(起)?|一堂\\s?[0-9,]+", "a", "標示價格容易被認定招徠；若有優惠字眼更直接違規。", "「費用依評估結果與療程內容，諮詢時說明」"],
+  ["回春|逆齡|凍齡|年輕[0-9一二三四五六七八九十]+歲|重返[0-9一二三四五六七八九十]+歲|小臉神器|神器|奇蹟|神效|神奇|秒殺", "a", "誇張或神化的形容，易被認定誇大療效。", "用具體、可說明的描述，例如「改善膚色不均」"],
+  ["安全有效|效果顯著|效果驚人|效果持久|療效卓越|顯著改善|明顯改善", "a", "宣稱效果顯著，無法證明時易被認定誇大。", "「可能有助於…，實際效果因人而異」"],
+  ["治療(失眠|憂鬱|癌症|糖尿病|高血壓)|治(好|癒)", "r", "宣稱可治療疾病或治癒，屬誇大療效。", "說明適應症須由醫師診斷評估"]
+];
+const re = RULES.map(r => new RegExp(r[0], "gi"));
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function check(text) {
+  const hits = [];
+  RULES.forEach((r, i) => { re[i].lastIndex = 0; let m; while ((m = re[i].exec(text))) { if (!m[0]) { re[i].lastIndex++; continue; } hits.push({ s: m.index, e: m.index + m[0].length, w: m[0], i }); } });
+  hits.sort((a, b) => a.s - b.s || (b.e - b.s) - (a.e - a.s));
+  const kept = []; let end = -1;
+  for (const h of hits) if (h.s >= end) { kept.push(h); end = h.e; }
+  return kept;
+}
+function run() {
+  const text = document.getElementById("t").value;
+  const hits = check(text), out = document.getElementById("out"), tb = document.getElementById("tb"), sum = document.getElementById("sum");
+  let html = "", p = 0;
+  for (const h of hits) { const r = RULES[h.i]; html += esc(text.slice(p, h.s)) + `<mark class="${r[1]}" title="${esc(r[2])}">${esc(h.w)}</mark>`; p = h.e; }
+  html += esc(text.slice(p));
+  out.innerHTML = html; out.hidden = !text.trim();
+  const red = hits.filter(h => RULES[h.i][1] === "r").length, amb = hits.length - red;
+  sum.textContent = !text.trim() ? "" : hits.length ? `找到 ${red} 處紅線、${amb} 處建議改寫` : "沒有比對到常見紅線用語（仍建議發文前再讀一次）";
+  const body = tb.querySelector("tbody"); body.innerHTML = "";
+  const seen = new Set();
+  for (const h of hits) { const k = h.w + "|" + h.i; if (seen.has(k)) continue; seen.add(k); const r = RULES[h.i];
+    body.insertAdjacentHTML("beforeend", `<tr><td>${esc(h.w)}</td><td><span class="lv ${r[1]}">${r[1] === "r" ? "紅線" : "建議改"}</span></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`); }
+  tb.hidden = !hits.length;
+  window.__hits = hits.map(h => h.w);
+}
+document.getElementById("go").addEventListener("click", run);
+document.getElementById("ex").addEventListener("click", () => {
+  document.getElementById("t").value = "全台最專業的皮秒團隊！保證一次見效、無痛無副作用，術前術後對比超明顯～網友大推！本月限時優惠 8 折，買 5 送 1，一堂只要 NT$3,999，讓你凍齡年輕 10 歲！";
+  run();
+});
+document.getElementById("t").addEventListener("input", e => { document.getElementById("cnt").textContent = e.target.value.length + " 字"; });
+</script>
+</body>
+</html>

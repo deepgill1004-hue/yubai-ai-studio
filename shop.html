@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>餘白小舖｜測驗、專屬貼圖、小工具與店家服務</title>
+<meta name="description" content="餘白 AI 營運室的所有東西都在這裡：16 型人格測驗、用你的照片做的專屬 LINE 貼圖、免費小工具，以及給診所和小店的內容與自動化服務。">
+<meta property="og:title" content="餘白小舖">
+<meta property="og:description" content="測驗、專屬貼圖、免費小工具、店家服務，一頁挑完。">
+<meta property="og:image" content="https://deepgill1004-hue.github.io/yubai-ai-studio/shop/raresoul.jpg">
+<style>
+:root{--bg:#f6f1e9;--paper:#fffdf9;--ink:#2b2724;--sub:#6b625a;--line:#e3d9cb;--accent:#8a6d4b;--deep:#2d2825;--sand:#d9c4a5;--sage:#7d8b74}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  background-image:radial-gradient(circle at 12% 8%,rgba(217,196,165,.35),transparent 42%),radial-gradient(circle at 90% 30%,rgba(125,139,116,.16),transparent 40%)}
+.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{padding:20px 0}header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;letter-spacing:.1em;color:var(--ink);text-decoration:none}
+nav a{color:var(--sub);text-decoration:none;margin-left:18px;font-size:15px}nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 34px}
+.eyebrow{font-size:13px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase}
+.hero h1{font-size:44px;line-height:1.3;margin:10px 0 14px;font-weight:700}
+.hero p{color:var(--sub);font-size:18px;max-width:640px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips a{text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:14px;box-shadow:0 2px 0 rgba(43,39,36,.04)}
+.chips a:hover{border-color:var(--accent)}
+.cat{padding:44px 0 10px}
+.cat-head{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+.cat-head .no{font-size:40px;color:var(--sand);line-height:1}
+.cat-head h2{font-size:26px;margin:0}.cat-head span{color:var(--sub);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--paper);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 1px 0 rgba(43,39,36,.05),0 14px 34px -18px rgba(60,45,30,.35);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(43,39,36,.05),0 22px 44px -18px rgba(60,45,30,.45)}
+.vis{position:relative;aspect-ratio:16/10;overflow:hidden;background:#efe6d8}
+.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,253,249,.92);color:var(--accent);backdrop-filter:blur(4px)}
+.badge.soon{background:var(--deep);color:var(--sand)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.pain{color:var(--accent);font-size:14px;margin:0 0 4px}
+.card h3{font-size:21px;margin:0 0 6px;line-height:1.45}
+.desc{color:var(--sub);font-size:15px;margin:0 0 14px;flex:1}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:700}.price small{font-size:13px;color:var(--sub);font-weight:400}
+.btn{display:inline-block;text-decoration:none;background:var(--deep);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#000}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+/* 純畫面示意（不是截圖） */
+.mock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px}
+.m-tool{background:linear-gradient(140deg,#e9dfcf,#d8c8ae)}
+.m-tool .sheet{background:var(--paper);border-radius:14px;padding:16px 18px;width:92%;font-size:14px;line-height:2;box-shadow:0 12px 26px -14px rgba(0,0,0,.4);transform:rotate(-1.5deg)}
+.m-tool mark{background:#f3c9b8;color:#7a2e18;border-radius:4px;padding:1px 4px;text-decoration:line-through}
+.m-tool ins{background:#d6e3cc;color:#2f4a26;border-radius:4px;padding:1px 4px;text-decoration:none}
+.m-clinic{background:linear-gradient(150deg,#3a332e,#211d1a)}
+.m-clinic .post{width:30%;aspect-ratio:4/5;border-radius:10px;margin:0 5px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;line-height:1.5;color:var(--deep);box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+.m-clinic .post:nth-child(1){background:#efe4d3;transform:rotate(-4deg) translateY(6px)}
+.m-clinic .post:nth-child(2){background:#fffdf9;transform:translateY(-6px)}
+.m-clinic .post:nth-child(3){background:#dfe5d6;transform:rotate(4deg) translateY(6px)}
+.m-clinic .post b{font-size:13px}
+.m-auto{background:linear-gradient(150deg,#dfe5d6,#c3cdb7)}
+.m-auto .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.m-auto .node{background:var(--paper);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+.m-auto .arr{color:var(--deep);font-weight:700}
+.m-app{background:linear-gradient(150deg,#ece3d6,#d9c4a5)}
+.m-app .phone{width:38%;aspect-ratio:9/17;background:var(--deep);border-radius:22px;padding:8px;box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}
+.m-app .scr{background:var(--paper);border-radius:15px;height:100%;padding:12px 10px;font-size:11px;line-height:1.6}
+.m-app .scr i{display:block;height:7px;border-radius:4px;background:#eadfcf;margin:6px 0}
+.m-app .scr .ok{color:var(--sage);font-weight:700}.m-app .scr .ng{color:#a2482c;font-weight:700}
+.m-tpl{background:linear-gradient(150deg,#f1e8db,#e2d3bc)}
+.m-tpl .pg{position:absolute;width:46%;aspect-ratio:3/4;background:var(--paper);border-radius:8px;padding:14px;font-size:11px;line-height:1.7;box-shadow:0 12px 24px -12px rgba(0,0,0,.35)}
+.m-tpl .pg:nth-child(1){transform:rotate(-7deg) translateX(-26%)}
+.m-tpl .pg:nth-child(2){transform:rotate(5deg) translateX(26%)}
+.m-tpl .pg b{display:block;font-size:13px;margin-bottom:4px}
+.m-tpl .pg i{display:block;border-bottom:1px dashed #d3c4ad;height:15px}
+.m-tpl2 .pg:nth-child(1){background:#fbf6ee}
+/* 登記通知 */
+.notify{display:none;margin-top:14px;gap:8px;flex-direction:column}
+.notify.on{display:flex}
+.notify input{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.notify label{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:flex-start}.notify label input{width:auto;margin-top:5px}
+.notify .msg{font-size:14px;font-weight:600}
+.note{color:var(--sub);font-size:14px;margin:34px 0 0}
+footer{margin-top:56px;padding:30px 0 46px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--sub)}
+@media (max-width:760px){.hero h1{font-size:32px}nav{display:none}.grid{grid-template-columns:1fr}.cat-head{flex-wrap:wrap;gap:4px 12px}.cat-head span{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./">餘白 AI 營運室</a><nav><a href="#self">給你自己</a><a href="#custom">專屬客製</a><a href="#tools">小工具</a><a href="#biz">給店家</a><a href="#tpl">模板</a></nav></div></header>
+
+<div class="wrap hero">
+  <div class="eyebrow">Yubai Shop</div>
+  <h1 class="serif">餘白小舖</h1>
+  <p>我們做的東西都放在這一頁：認識自己的測驗、用你的照片畫的貼圖、免費的小工具，還有給診所和小店的內容與自動化服務。慢慢逛，挑你用得到的。</p>
+  <div class="chips"><a href="#self">給你自己</a><a href="#custom">專屬客製</a><a href="#tools">免費小工具</a><a href="#biz">給店家</a><a href="#tpl">模板</a></div>
+</div>
+
+<div class="wrap">
+
+<section class="cat" id="self">
+  <div class="cat-head"><div class="no serif">01</div><h2 class="serif">給你自己</h2><span>想更認識自己，或想找個話題跟朋友聊</span></div>
+  <div class="grid">
+    <article class="card">
+      <div class="vis"><img src="shop/raresoul.jpg" alt="RareSoul 16 型人格的動物插畫：獅子、白鹿、老鷹、狐狸等" loading="lazy"><span class="badge">免費測驗</span></div>
+      <div class="body">
+        <p class="pain">做過很多次 16 型，結果還是只有四個英文字母？</p>
+        <h3>RareSoul 16 型主題測驗</h3>
+        <p class="desc">從戀愛、金錢、職場這些主題切進去，每一型配一隻動物，告訴你在那個主題裡你通常怎麼想、卡在哪。測驗免費；想看完整分析，主題報告 NT$99、深度報告 NT$199（付款開通中）。</p>
+        <div class="foot"><div class="price">免費<small>　報告 NT$99 起</small></div><a class="btn" href="https://deepgill1004-hue.github.io/raresoul-64-mvp/?utm_source=yubai_shop&utm_medium=shop&utm_campaign=raresoul" target="_blank" rel="noopener">開始測驗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="vis"><div class="mock m-tpl m-tpl2"><div class="pg"><b>你最近的壓力從哪來</b>工作／關係／自己的期待<i></i><i></i><i></i></div><div class="pg"><b>適合你這一型的紓壓方式</b>先停下來的那一步<i></i><i></i><i></i></div></div><span class="badge soon">即將上架</span></div>
+      <div class="body">
+        <p class="pain">同樣是累，每一型累的地方不一樣</p>
+        <h3>壓力來源與紓壓報告</h3>
+        <p class="desc">依你的 16 型結果，寫出你最容易被什麼耗掉、什麼時候該停下來，以及比較適合你的放鬆方式。做完測驗就能加購。</p>
+        <div class="foot"><div class="price">NT$99</div><button class="btn ghost" data-notify="壓力來源與紓壓報告">上架通知我</button></div>
+        <div class="notify"></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="vis"><img src="shop/raresoul.jpg" alt="RareSoul 動物插畫" loading="lazy" style="filter:sepia(.35) saturate(.8);object-position:100% 50%"><span class="badge soon">即將上架</span></div>
+      <div class="body">
+        <p class="pain">你的類型在人群裡有多少見？</p>
+        <h3>稀有人格證書</h3>
+        <p class="desc">一張寫著你的代號、對應動物和稀有程度的證書圖，可以下載存下來，或貼到限動跟朋友比一比。</p>
+        <div class="foot"><div class="price">NT$49</div><button class="btn ghost" data-notify="稀有人格證書">上架通知我</button></div>
+        <div class="notify"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cat" id="custom">
+  <div class="cat-head"><div class="no serif">02</div><h2 class="serif">專屬客製</h2><span>只屬於你一個人的東西</span></div>
+  <div class="grid">
+    <article class="card">
+      <div class="vis"><img src="stickers/chibi.jpg" alt="Q 版大頭貼圖示範（AI 生成的虛構人物）：打招呼、哭哭、生氣、想睡" loading="lazy"><span class="badge">先看預覽再付款</span></div>
+      <div class="body">
+        <p class="pain">市面上的貼圖再可愛，也不是你本人</p>
+        <h3>用你的照片做專屬 LINE 貼圖</h3>
+        <p class="desc">給一張你自己的照片，選 Q 版大頭、日系水彩或美式粗線三種畫風，交給你尺寸排好、可以直接上架 LINE Creators Market 的檔案。示範圖是 AI 生成的虛構人物。</p>
+        <div class="foot"><div class="price">NT$399<small> 起（8 張）</small></div><a class="btn" href="stickers.html?utm_source=yubai_shop&utm_medium=shop&utm_campaign=stickers">看畫風與價格</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cat" id="tools">
+  <div class="cat-head"><div class="no serif">03</div><h2 class="serif">免費小工具</h2><span>打開就能用，不用註冊、不收你的資料</span></div>
+  <div class="grid">
+    <article class="card">
+      <div class="vis"><div class="mock m-tool"><div class="sheet">皮秒雷射<mark>保證一次見效</mark> <ins>效果因人而異，先評估</ins>，<mark>全台最專業</mark> <ins>醫師親自看診</ins>……</div></div><span class="badge">免費</span></div>
+      <div class="body">
+        <p class="pain">發文前，不確定哪句話會踩到醫療廣告紅線？</p>
+        <h3>醫美廣告用語檢查器</h3>
+        <p class="desc">把貼文貼進去，標出「保證有效」「最」「術前術後對比」「優惠價」這類常見紅線字，並給可以改用的說法。全部在你的瀏覽器裡跑，文字不會傳出去。</p>
+        <div class="foot"><div class="price">免費</div><a class="btn" id="adcheck-btn" href="tools/adcheck.html?utm_source=yubai_shop&utm_medium=shop&utm_campaign=adcheck">開始檢查</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cat" id="biz">
+  <div class="cat-head"><div class="no serif">04</div><h2 class="serif">給店家</h2><span>診所與小店：交給懂現場的人和會自己跑的系統</span></div>
+  <div class="grid">
+    <article class="card">
+      <div class="vis"><div class="mock m-clinic"><div class="post"><b>術後第一週</b>這三件事先做好</div><div class="post"><b>第一次來</b>諮詢前可以先想的問題</div><div class="post"><b>常被問</b>多久可以化妝？</div></div><span class="badge">先看免費樣品</span></div>
+      <div class="body">
+        <p class="pain">小編忙不過來，又怕文案踩到醫療廣告紅線</p>
+        <h3>醫美診所內容代營運</h3>
+        <p class="desc">每月 8 篇圖文、4 支直式短影音，每篇先過醫療廣告用語檢查、您審過才發。先用您網站上的公開資料做一份樣品，喜歡再免費試用兩週。</p>
+        <div class="foot"><div class="price">NT$6,800<small> / 月</small></div><a class="btn" href="./?utm_source=yubai_shop&utm_medium=shop&utm_campaign=clinic#apply">申請免費樣品</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="vis"><div class="mock m-auto"><div class="flow"><span class="node">網站資料</span><span class="arr">→</span><span class="node">自動整理</span><span class="arr">→</span><span class="node">試算表／報表</span></div></div><span class="badge">固定價</span></div>
+      <div class="body">
+        <p class="pain">每天複製貼上、整理表格，占掉半天</p>
+        <h3>小店 AI 自動化小單</h3>
+        <p class="desc">網站公開資料爬取 NT$1,500 起、試算表自動化 NT$1,200 起、常見問題 AI 客服 NT$2,500 起。先說明您的流程，回覆確定報價再開始。</p>
+        <div class="foot"><div class="price">NT$1,200<small> 起 / 件</small></div><a class="btn" href="./?utm_source=yubai_shop&utm_medium=shop&utm_campaign=automation#apply">說明我的需求</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="vis"><div class="mock m-app"><div class="phone"><div class="scr"><b>審查結果</b><i></i><span class="ng">✕ 隱私權說明不足</span><i></i><span class="ng">✕ 登入流程需提供刪除帳號</span><i></i><span class="ok">✓ 改完重送</span></div></div></div><span class="badge soon">即將上線</span></div>
+      <div class="body">
+        <p class="pain">App 送審被退件，看不懂退件理由要改哪裡</p>
+        <h3>App 退件診斷</h3>
+        <p class="desc">依蘋果與 Google 的審查規範逐條對照，整理出被退的原因、要改的地方和重送前的檢查清單。服務頁準備中，可以先登記。</p>
+        <div class="foot"><div class="price">即將公布</div><button class="btn ghost" data-notify="App 退件診斷">上線通知我</button></div>
+        <div class="notify"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cat" id="tpl">
+  <div class="cat-head"><div class="no serif">05</div><h2 class="serif">模板</h2><span>下載就能改成自己的版本</span></div>
+  <div class="grid">
+    <article class="card">
+      <div class="vis"><div class="mock m-tpl"><div class="pg"><b>爸媽的重要資訊</b>常用藥／過敏／慢性病<i></i><i></i><i></i><i></i></div><div class="pg"><b>看診前想問醫師的事</b>這次主要不舒服的是<i></i><i></i><i></i><i></i></div></div><span class="badge soon">即將上架</span></div>
+      <div class="body">
+        <p class="pain">陪爸媽看診，一進診間就忘了要問什麼</p>
+        <h3>替爸媽整理：資訊表＋看診問題清單</h3>
+        <p class="desc">把長輩的用藥、過敏、病史、聯絡人整理在一張表，再加一份看診前的問題清單，帶著去就不會漏問。只是整理工具，不做任何診斷。</p>
+        <div class="foot"><div class="price">即將公布</div><button class="btn ghost" data-notify="替爸媽整理模板">上架通知我</button></div>
+        <div class="notify"></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="vis"><div class="mock m-tpl"><div class="pg"><b>開院籌設清單</b>證照／裝修／設備／人員<i></i><i></i><i></i><i></i></div><div class="pg"><b>新人教育訓練大綱</b>第一週要會的事<i></i><i></i><i></i><i></i></div></div><span class="badge soon">即將上架</span></div>
+      <div class="body">
+        <p class="pain">開新院、帶新人，每次都從零開始寫表單</p>
+        <h3>醫美營運模板包</h3>
+        <p class="desc">開院籌設清單、表單庫、標準作業流程、廠商比較表、人員教育訓練大綱。電子檔，可以直接改成您診所的版本。</p>
+        <div class="foot"><div class="price">NT$1,990<small> / 套</small></div><button class="btn ghost" data-notify="醫美營運模板包">上架通知我</button></div>
+        <div class="notify"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<p class="note">標「即將上架」的還不能買，留下 Email 我們上架時寄一封通知給你，只寄這一封。目前是個人工作室，不開立統一發票，可提供收據。</p>
+</div>
+
+<footer><div class="wrap">餘白 AI 營運室（個人工作室）｜聯絡：deepgill1004@yahoo.com.tw｜<a href="./">首頁</a>｜<a href="stickers.html">專屬 LINE 貼圖</a>｜<a href="terms.html">服務條款</a>｜<a href="privacy.html">隱私權政策</a></div></footer>
+
+<script>
+const API = "https://raresoul-pay.deepgill1004.workers.dev";
+const q = new URLSearchParams(location.search);
+document.querySelectorAll("[data-notify]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const box = btn.closest(".body").querySelector(".notify");
+    if (!box.innerHTML) {
+      box.innerHTML = '<input type="email" placeholder="你的 Email" maxlength="120" required>' +
+        '<label><input type="checkbox"> 同意餘白 AI 營運室用這個 Email 寄上架通知（只寄一次），詳見<a href="privacy.html" target="_blank">隱私權政策</a>。</label>' +
+        '<button class="btn" type="button">送出</button><div class="msg"></div>';
+      box.querySelector("button").addEventListener("click", async () => {
+        const email = box.querySelector('input[type=email]').value.trim();
+        const ok = box.querySelector('input[type=checkbox]').checked;
+        const msg = box.querySelector(".msg");
+        if (!ok) { msg.textContent = "請先勾選同意"; return; }
+        msg.textContent = "送出中…";
+        try {
+          const r = await fetch(API + "/api/apply", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: JSON.stringify({ org: "上架通知｜" + btn.dataset.notify, name: email.split("@")[0], email, plan: "templates",
+              note: "[上架通知] " + btn.dataset.notify, consent: true,
+              source: q.get("utm_source") || "direct", campaign: q.get("utm_campaign") || "shop" }) });
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || "送出失敗");
+          box.innerHTML = '<div class="msg">登記好了，上架時寄信通知你。</div>';
+        } catch (e) { msg.textContent = e.message + "，請稍後再試"; }
+      });
+    }
+    box.classList.toggle("on");
+  });
+});
+</script>
+</body>
+</html>
