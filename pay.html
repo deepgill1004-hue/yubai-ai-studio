@@ -24,8 +24,11 @@ const q = new URLSearchParams(location.search), m = document.getElementById("m")
     const f = document.createElement("form"); f.method = "POST"; f.action = d.action;
     for (const [k, v] of Object.entries(d.fields)) { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); }
     document.body.appendChild(f);
-    m.innerHTML = "訂單已建立，前往綠界付款頁…<br><button onclick=\"document.forms[0].submit()\">沒有自動跳轉就按這裡</button>";
-    f.submit();
+    // 12/2：凱菲在手機 App 內建瀏覽器一打開就被綠界 404 → 不自動跳轉，改成按鈕（真的手指點擊才送出）；App 內建瀏覽器提示改用 Safari／Chrome
+    const inApp = /Line\/|FBAN|FBAV|Instagram|Barcelona|Threads|MicroMessenger/i.test(navigator.userAgent);
+    m.innerHTML = `訂單已建立：${d.fields.ItemName}　NT$${d.fields.TotalAmount}<br>` +
+      (inApp ? "<b>你現在是在 App 裡面開的，付款頁可能打不開：請按右上角「⋯」選「用瀏覽器開啟」，再按下面的按鈕。</b><br>" : "") +
+      "<button onclick=\"document.forms[0].submit()\">前往綠界付款</button>";
   } catch (e) { m.textContent = e.message + "，請稍後再試。"; }
 })();
 </script>
