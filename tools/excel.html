@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel 資料整理小工具（免費）：拆欄、轉置、多列併一行、擷取文字｜餘白小舖</title>
+<meta name="description" content="從 Excel 複製一段資料貼上，一鍵把一格拆成多欄或多列、行列轉置、同一個名字的多列併成一行、從字串擷取數字或括號裡的字，結果直接貼回 Excel。免費、不用註冊，資料不會傳出你的瀏覽器。">
+<style>
+:root{--bg:#f6f1e9;--paper:#fffdf9;--ink:#2b2724;--sub:#6b625a;--line:#e3d9cb;--accent:#8a6d4b;--deep:#2d2825;--ok:#3f6b4a}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:20px 0}header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;letter-spacing:.1em;color:var(--ink);text-decoration:none}nav a{color:var(--sub);text-decoration:none;margin-left:16px;font-size:15px}
+h1{font-size:32px;line-height:1.35;margin:26px 0 10px}.lead{color:var(--sub);font-size:17px;margin:0 0 22px}
+h2{font-size:22px;margin:0 0 8px}
+.panel{background:var(--paper);border-radius:20px;padding:22px;box-shadow:0 14px 34px -20px rgba(60,45,30,.4);margin-bottom:22px}
+textarea,input,select{font:inherit}
+textarea{width:100%;min-height:170px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;resize:vertical;font-family:Consolas,"Noto Sans TC",monospace;font-size:14px;line-height:1.6}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+.tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#fbf7f0;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.opts label{display:flex;gap:6px;align-items:center;font-size:15px}
+.opts input[type=text],.opts input[type=number],.opts select{border:1px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;max-width:150px}
+.hint{color:var(--sub);font-size:14px;margin:8px 0 0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{display:inline-block;background:var(--deep);color:#fff;border:0;padding:10px 22px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.small{color:var(--sub);font-size:14px}
+.tblwrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+td,th{border:1px solid #eee5d8;padding:6px 10px;white-space:pre-wrap;vertical-align:top}
+th{background:#f3ece1;color:var(--sub);font-weight:600;position:sticky;top:0}
+#msg{font-weight:600;color:var(--ok)}
+.cta{margin:34px 0 0;background:var(--deep);color:#f3eadc;border-radius:20px;padding:26px}
+.cta h2{color:#fff}.cta p{margin:0 0 12px;color:#d9c4a5}
+.cta ul{margin:0 0 14px;padding-left:20px;color:#efe3cf}
+.price{font-size:26px;font-weight:700;color:#fff}.price small{font-size:15px;color:#d9c4a5;font-weight:400}
+form{display:grid;gap:12px;margin-top:16px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:grid;gap:4px;font-size:15px;color:#efe3cf}
+form input,form textarea{border:0;border-radius:10px;padding:9px 12px;background:#fffdf9;color:var(--ink);width:100%}
+form textarea{min-height:120px;font-family:inherit;font-size:15px}
+.check{display:flex!important;gap:8px;align-items:flex-start}.check input{width:auto;margin-top:6px}
+.check a{color:#d9c4a5}
+.cta .btn{background:#d9c4a5;color:var(--deep);justify-self:start}
+#m{color:#f3eadc}
+footer{margin-top:48px;padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--sub)}
+@media (max-width:640px){h1{font-size:26px}nav{display:none}form .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../shop.html?utm_source=excel&amp;utm_campaign=shop">餘白小舖</a><nav><a href="../shop.html?utm_source=excel&amp;utm_campaign=shop">逛餘白小舖</a><a href="#order">請我們代寫</a></nav></div></header>
+<div class="wrap">
+  <h1 class="serif">Excel 資料整理小工具</h1>
+  <p class="lead">從 Excel 選一段儲存格、複製，貼到下面的框框，選你要做的整理，按「整理」。結果按「複製結果」就能直接貼回 Excel。全部在你的瀏覽器裡算，資料不會傳到任何地方，不用註冊。</p>
+
+  <div class="panel">
+    <textarea id="src" placeholder="把 Excel 複製的資料貼在這裡（每一列一行，欄與欄之間是 Tab）"></textarea>
+    <div class="bar" style="margin-top:8px"><label class="small"><input type="checkbox" id="hdr"> 第一列是標題（整理時保留不動）</label><button class="btn ghost" id="ex" type="button">放一段範例</button><span class="small" id="cnt"></span></div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-op="split" type="button">一格拆成多欄／多列</button>
+      <button class="tab" data-op="transpose" type="button">行列轉置</button>
+      <button class="tab" data-op="group" type="button">同名的多列併成一行</button>
+      <button class="tab" data-op="extract" type="button">從字串擷取</button>
+      <button class="tab" data-op="clean" type="button">去空白、去重複</button>
+    </div>
+
+    <div class="opts" data-for="split">
+      <label>第 <input type="number" id="sCol" value="2" min="1" style="width:64px"> 欄</label>
+      <label>用 <select id="sSep"><option value="、">、頓號</option><option value=",">, 逗號</option><option value="，">，全形逗號</option><option value=";">; 分號</option><option value="/">/ 斜線</option><option value="\n">格子裡的換行</option><option value=" ">空格</option><option value="custom">自訂…</option></select></label>
+      <label id="sCustomL" hidden>自訂 <input type="text" id="sCustom" value="|"></label>
+      <label>拆成 <select id="sMode"><option value="rows">多列（其他欄照抄）</option><option value="cols">多欄（同一列往右排）</option></select></label>
+    </div>
+    <div class="opts" data-for="transpose" hidden><span class="small">把列變成欄、欄變成列，不用選任何設定。</span></div>
+    <div class="opts" data-for="group" hidden>
+      <label>依第 <input type="number" id="gKey" value="1" min="1" style="width:64px"> 欄相同的</label>
+      <label>把第 <input type="text" id="gCols" value="2" style="width:90px"> 欄（多欄用逗號，如 2,3）</label>
+      <label>用 <select id="gSep"><option value="、">、頓號</option><option value=", ">, 逗號</option><option value="\n">換行（同一格）</option><option value=" ">空格</option></select> 接起來</label>
+      <label><input type="checkbox" id="gUniq" checked> 重複的只留一次</label>
+    </div>
+    <div class="opts" data-for="extract" hidden>
+      <label>第 <input type="number" id="xCol" value="1" min="1" style="width:64px"> 欄</label>
+      <label>取出 <select id="xMode">
+        <option value="num">所有數字</option><option value="firstnum">第一個數字</option><option value="paren">括號裡的字</option>
+        <option value="before">某個字之前</option><option value="after">某個字之後</option><option value="between">兩個字之間</option>
+        <option value="email">Email</option><option value="phone">手機號碼（09 開頭）</option><option value="zh">只留中文</option><option value="en">只留英文字母</option>
+      </select></label>
+      <label id="xAL" hidden>字 A <input type="text" id="xA" value="-" style="width:70px"></label>
+      <label id="xBL" hidden>字 B <input type="text" id="xB" value=")" style="width:70px"></label>
+      <label><input type="checkbox" id="xNew" checked> 結果放在最右邊新的一欄（不蓋掉原本的）</label>
+    </div>
+    <div class="opts" data-for="clean" hidden>
+      <label><input type="checkbox" id="cTrim" checked> 每格去掉前後空白</label>
+      <label><input type="checkbox" id="cEmpty" checked> 刪掉整列都空的</label>
+      <label><input type="checkbox" id="cDup" checked> 刪掉完全重複的列</label>
+    </div>
+
+    <div class="bar"><button class="btn" id="go" type="button">整理</button><button class="btn ghost" id="copy" type="button" disabled>複製結果</button><button class="btn ghost" id="csv" type="button" disabled>下載 CSV</button><span id="msg"></span></div>
+    <div class="tblwrap" id="tw" hidden><table id="out"></table></div>
+  </div>
+
+  <p class="small">小提醒：Excel 裡有合併儲存格的話，先取消合併再複製，結果才會對齊。公式複製過來是算好的值，整理後貼回去也是值。</p>
+
+  <div class="cta" id="order">
+    <h2 class="serif">每週都要整理同一份表？交給程式做</h2>
+    <p>如果你每天、每週都在重複同樣的複製貼上、合併好幾個檔、對帳、整理報表，我們幫你寫一支 Excel 巨集（VBA）或小程式，之後按一下就跑完。</p>
+    <ul>
+      <li>固定價 <b>NT$1,500 起</b>，一般需求 <b>3 個工作天</b>交件；先看你的需求回信確認報價和交期，你同意才開始，這一步不收費</li>
+      <li>交件附操作說明，交件後 7 天內照原需求修到能跑</li>
+      <li>例子：多個分店的日報合併成一張總表、從系統匯出的檔案自動整理成固定格式、名單自動拆分寄送前的整理</li>
+    </ul>
+    <div class="price">NT$1,500<small> 起 / 件・個人工作室，不開立統一發票，可提供收據</small></div>
+    <form id="f">
+      <div class="row">
+        <label>你的稱呼<input name="name" required maxlength="40"></label>
+        <label>Email（回信用）<input name="email" type="email" required maxlength="120"></label>
+      </div>
+      <label>公司或店名（個人可寫「個人」）<input name="org" required maxlength="80"></label>
+      <label>現在每次怎麼做、做多久、希望變成怎樣<textarea name="note" required maxlength="480" placeholder="例如：每週一把 5 家分店的業績檔複製到一張總表，再做樞紐，大概花 2 小時，希望按一下就產生總表。"></textarea></label>
+      <p class="small" style="color:#d9c4a5;margin:0">請先不要附上含客戶個資的檔案，我們回信會告訴你怎麼提供去識別化的範例檔。</p>
+      <label class="check"><input type="checkbox" name="consent" required><span>我同意餘白小舖為了回覆這次需求，蒐集我在表單寫的內容，只用來回覆我、不公開、不轉給任何人；並同意<a href="../terms.html" target="_blank">服務條款</a>與<a href="../privacy.html" target="_blank">隱私權政策</a>。</span></label>
+      <button class="btn" type="submit">送出需求</button>
+      <div id="m"></div>
+    </form>
+  </div>
+</div>
+<footer><div class="wrap">餘白小舖（個人工作室）｜聯絡：deepgill1004@yahoo.com.tw｜<a href="../shop.html?utm_source=excel&amp;utm_campaign=shop">逛餘白小舖</a>｜<a href="../terms.html">服務條款</a>｜<a href="../privacy.html">隱私權政策</a></div></footer>
+<script>
+const $ = (id) => document.getElementById(id);
+let op = "split", result = null;
+const EX = "姓名\t報名課程\t電話\n王小明\tExcel入門、Word排版、簡報設計\t0912-345-678\n陳美華\tExcel入門\t0987654321\n王小明\t樞紐分析\t0912-345-678\n林大同\tWord排版、樞紐分析\t(02)2345-6789";
+
+function parse(t) {
+  // Excel 複製出來是 TSV；格子裡有換行或 Tab 時整格會被雙引號包住
+  const rows = []; let row = [], cell = "", q = false;
+  t = t.replace(/\r\n?/g, "\n");
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) {
+      if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if (ch === '"' && cell === "") q = true;
+    else if (ch === "\t") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  while (rows.length && rows[rows.length - 1].every((c) => c === "")) rows.pop();
+  return rows;
+}
+const toTSV = (rows) => rows.map((r) => r.map((c) => (/[\t\n"]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c)).join("\t")).join("\n");
+const toCSV = (rows) => rows.map((r) => r.map((c) => (/[,\n"]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c)).join(",")).join("\r\n");
+const width = (rows) => rows.reduce((m, r) => Math.max(m, r.length), 0);
+const pad = (rows) => { const w = width(rows); return rows.map((r) => r.concat(Array(w - r.length).fill(""))); };
+const sepOf = (v) => (v === "\\n" ? "\n" : v);
+const colIdx = (v) => Math.max(0, (parseInt(v, 10) || 1) - 1);
+
+const OPS = {
+  split(head, body) {
+    const c = colIdx($("sCol").value);
+    let sep = $("sSep").value; sep = sep === "custom" ? $("sCustom").value : sepOf(sep);
+    if (!sep) throw new Error("請填分隔的字");
+    const parts = (r) => String(r[c] ?? "").split(sep).map((s) => s.trim()).filter((s) => s !== "");
+    if ($("sMode").value === "rows") {
+      const out = [];
+      body.forEach((r) => { const p = parts(r); if (!p.length) out.push(r.slice()); p.forEach((v) => { const n = r.slice(); n[c] = v; out.push(n); }); });
+      return [head, out];
+    }
+    const max = body.reduce((m, r) => Math.max(m, parts(r).length), 1);
+    const out = body.map((r) => { const p = parts(r); const n = r.slice(0, c); for (let i = 0; i < max; i++) n.push(p[i] ?? ""); return n.concat(r.slice(c + 1)); });
+    let h = head;
+    if (head) { h = head.slice(0, c); for (let i = 0; i < max; i++) h.push((head[c] || "欄") + (i + 1)); h = h.concat(head.slice(c + 1)); }
+    return [h, out];
+  },
+  transpose(head, body) {
+    const all = pad(head ? [head].concat(body) : body);
+    const w = width(all);
+    const t = []; for (let i = 0; i < w; i++) t.push(all.map((r) => r[i]));
+    return [null, t];
+  },
+  group(head, body) {
+    const k = colIdx($("gKey").value);
+    const cols = $("gCols").value.split(/[,，\s]+/).filter(Boolean).map(colIdx);
+    if (!cols.length) throw new Error("請填要接起來的欄");
+    const sep = sepOf($("gSep").value), uniq = $("gUniq").checked;
+    const map = new Map();
+    body.forEach((r) => {
+      const key = String(r[k] ?? "");
+      if (!map.has(key)) map.set(key, { first: r.slice(), vals: cols.map(() => []) });
+      const g = map.get(key);
+      cols.forEach((c, i) => { const v = String(r[c] ?? "").trim(); if (v !== "" && (!uniq || !g.vals[i].includes(v))) g.vals[i].push(v); });
+    });
+    const out = [...map.values()].map((g) => { const n = g.first; cols.forEach((c, i) => (n[c] = g.vals[i].join(sep))); return n; });
+    return [head, out];
+  },
+  extract(head, body) {
+    const c = colIdx($("xCol").value), mode = $("xMode").value, A = $("xA").value, B = $("xB").value;
+    const f = (s) => {
+      s = String(s ?? "");
+      switch (mode) {
+        case "num": return (s.match(/-?\d+(?:[.,]\d+)*/g) || []).join(" ");
+        case "firstnum": return (s.match(/-?\d+(?:[.,]\d+)*/) || [""])[0];
+        case "paren": return (s.match(/[（(]([^）)]*)[）)]/g) || []).map((x) => x.slice(1, -1)).join(" ");
+        case "before": { const i = A ? s.indexOf(A) : -1; return i < 0 ? "" : s.slice(0, i); }
+        case "after": { const i = A ? s.indexOf(A) : -1; return i < 0 ? "" : s.slice(i + A.length); }
+        case "between": { const i = A ? s.indexOf(A) : -1; if (i < 0) return ""; const j = B ? s.indexOf(B, i + A.length) : -1; return j < 0 ? "" : s.slice(i + A.length, j); }
+        case "email": return (s.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).join(" ");
+        case "phone": return (s.replace(/[\s-]/g, "").match(/09\d{8}/g) || []).join(" ");
+        case "zh": return (s.match(/[㐀-鿿]+/g) || []).join("");
+        case "en": return (s.match(/[A-Za-z]+/g) || []).join(" ");
+      }
+      return "";
+    };
+    const w = width(body.concat(head ? [head] : []));
+    if ($("xNew").checked) {
+      const out = pad(body).map((r) => r.concat(f(r[c])));
+      const h = head ? pad([head].concat(body))[0].slice(0, w).concat("擷取結果") : null;
+      return [h, out];
+    }
+    return [head, body.map((r) => { const n = r.slice(); n[c] = f(r[c]); return n; })];
+  },
+  clean(head, body) {
+    let out = body.map((r) => ($("cTrim").checked ? r.map((c) => c.trim()) : r.slice()));
+    if ($("cEmpty").checked) out = out.filter((r) => r.some((c) => c !== ""));
+    if ($("cDup").checked) { const seen = new Set(); out = out.filter((r) => { const k = r.join("\t"); if (seen.has(k)) return false; seen.add(k); return true; }); }
+    return [head, out];
+  }
+};
+
+function render(rows) {
+  const t = $("out"); t.innerHTML = "";
+  const w = width(rows);
+  const tr0 = document.createElement("tr"); tr0.appendChild(document.createElement("th"));
+  for (let i = 0; i < w; i++) { const th = document.createElement("th"); th.textContent = i < 26 ? String.fromCharCode(65 + i) : "欄" + (i + 1); tr0.appendChild(th); }
+  t.appendChild(tr0);
+  rows.slice(0, 500).forEach((r, ri) => {
+    const tr = document.createElement("tr"); const th = document.createElement("th"); th.textContent = ri + 1; tr.appendChild(th);
+    for (let i = 0; i < w; i++) { const td = document.createElement("td"); td.textContent = r[i] ?? ""; tr.appendChild(td); }
+    t.appendChild(tr);
+  });
+  $("tw").hidden = false;
+}
+
+function run() {
+  const rows = parse($("src").value);
+  if (!rows.length) { $("msg").textContent = "先貼上資料"; return; }
+  const head = $("hdr").checked ? rows[0] : null, body = $("hdr").checked ? rows.slice(1) : rows;
+  try {
+    const [h, b] = OPS[op](head, body);
+    result = h ? [h].concat(b) : b;
+    render(result);
+    $("copy").disabled = $("csv").disabled = false;
+    $("msg").textContent = `完成：${rows.length} 列 → ${result.length} 列${result.length > 500 ? "（預覽只顯示前 500 列，複製會是全部）" : ""}`;
+  } catch (e) { $("msg").textContent = e.message; }
+}
+
+$("tabs").addEventListener("click", (e) => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  op = b.dataset.op;
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".opts").forEach((x) => (x.hidden = x.dataset.for !== op));
+});
+$("sSep").addEventListener("change", () => ($("sCustomL").hidden = $("sSep").value !== "custom"));
+$("xMode").addEventListener("change", () => { const m = $("xMode").value; $("xAL").hidden = !["before", "after", "between"].includes(m); $("xBL").hidden = m !== "between"; });
+$("src").addEventListener("input", () => { const n = parse($("src").value).length; $("cnt").textContent = n ? `${n} 列` : ""; });
+$("ex").addEventListener("click", () => { $("src").value = EX; $("hdr").checked = true; $("src").dispatchEvent(new Event("input")); });
+$("go").addEventListener("click", run);
+$("copy").addEventListener("click", async () => {
+  if (!result) return;
+  try { await navigator.clipboard.writeText(toTSV(result)); $("msg").textContent = "已複製，回 Excel 點一格按 Ctrl+V 貼上"; }
+  catch (e) { $("msg").textContent = "瀏覽器不讓複製，請改用下載 CSV"; }
+});
+$("csv").addEventListener("click", () => {
+  if (!result) return;
+  const blob = new Blob(["﻿" + toCSV(result)], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "整理結果.csv"; a.click(); URL.revokeObjectURL(a.href);
+});
+
+const API = "https://raresoul-pay.deepgill1004.workers.dev";
+const q = new URLSearchParams(location.search);
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target), m = $("m");
+  const body = {
+    plan: "automation", name: fd.get("name"), email: fd.get("email"), org: fd.get("org"), url: "",
+    note: "【Excel 自動化代寫】" + fd.get("note"), consent: fd.get("consent") === "on",
+    source: q.get("utm_source") || "direct", campaign: "excel"
+  };
+  m.textContent = "送出中…";
+  try {
+    const r = await fetch(API + "/api/apply", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "送出失敗");
+    e.target.reset(); m.textContent = "收到了！我們會在 1 個工作天內回信確認報價和交期，這一步不收費。";
+  } catch (err) { m.textContent = err.message + "，請稍後再試，或直接寫信到 deepgill1004@yahoo.com.tw"; }
+});
+</script>
+<script src="../hit.js" data-page="excel"></script>
+</body>
+</html>
