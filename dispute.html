@@ -30,6 +30,8 @@ label{display:grid;gap:6px;font-size:15px}input,select,textarea{font:inherit;pad
   <h1>醫美出了問題，<br>不是只能上網爆料。</h1>
   <p>術後一直沒消腫、跟說好的不一樣、診所已讀不回、退費一拖再拖……越急越容易做錯順序，證據也最容易在這時候不見。寫下你的經過，我們依官方規定整理成你這件事的處理步驟：先留下什麼、怎麼開口、可以走哪些官方管道。</p>
   <a class="btn" href="#form">寫下我的經過</a>
+  <a class="btn" id="dl" href="free/醫美出事72小時證據清單.pdf" download style="background:#fff;color:var(--ink);border:1px solid var(--ink);margin-left:8px">免費下載：72 小時證據清單</a>
+  <p style="font-size:14px;margin-top:10px">免費，不用留資料，直接下載 A4 兩頁 PDF；條文出處寫在每一條旁邊。</p>
 </div>
 
 <section><div class="wrap">
@@ -76,6 +78,9 @@ label{display:grid;gap:6px;font-size:15px}input,select,textarea{font:inherit;pad
 <script>
 const API = "https://raresoul-pay.deepgill1004.workers.dev";
 const q = new URLSearchParams(location.search);
+document.getElementById("dl").addEventListener("click", () => { try { const k="yb.hit.free"; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1");
+  fetch(API + "/api/hit", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" },
+    body: JSON.stringify({ event: "landing", slug: "ybclick-dispute", source: q.get("utm_source") || "direct", campaign: "freepdf" }) }).catch(() => {}); } catch (e) {} });
 document.getElementById("f").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target), m = document.getElementById("m");
