@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deepgill1004-hue.github.io/yubai-ai-studio/sitemap.xml
