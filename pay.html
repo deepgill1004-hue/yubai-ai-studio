@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前往付款｜RareSoul</title>
+<meta name="robots" content="noindex">
+<style>body{font:17px/1.8 "Noto Sans TC","PingFang TC",sans-serif;background:#faf8f4;color:#2b2724;margin:0;padding:48px 20px;text-align:center}button{font:inherit;background:#2b2724;color:#fff;border:0;border-radius:999px;padding:12px 28px;margin-top:16px}</style>
+</head>
+<body>
+<p id="m">正在建立訂單，馬上帶你到綠界付款頁…</p>
+<script>
+// 直接付款連結：pay.html?slug=cert&code=INFJ（slug＝商品代號，code＝16 型）。在手機上也能開。
+const API = "https://raresoul-pay.deepgill1004.workers.dev";
+const SITE = "https://deepgill1004-hue.github.io/raresoul-64-mvp";
+const q = new URLSearchParams(location.search), m = document.getElementById("m");
+(async () => {
+  try {
+    const r = await fetch(API + "/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: q.get("slug") || "cert", code: (q.get("code") || "INFJ").toUpperCase(), site: SITE,
+        campaign: q.get("utm_campaign") || "paylink", source: q.get("utm_source") || "direct" }) });
+    const d = await r.json();
+    if (!r.ok || !d.action) throw new Error(d.error || "建立訂單失敗");
+    const f = document.createElement("form"); f.method = "POST"; f.action = d.action;
+    for (const [k, v] of Object.entries(d.fields)) { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); }
+    document.body.appendChild(f);
+    m.innerHTML = "訂單已建立，前往綠界付款頁…<br><button onclick=\"document.forms[0].submit()\">沒有自動跳轉就按這裡</button>";
+    f.submit();
+  } catch (e) { m.textContent = e.message + "，請稍後再試。"; }
+})();
+</script>
+</body>
+</html>
