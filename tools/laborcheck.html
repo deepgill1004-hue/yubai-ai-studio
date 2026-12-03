@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的公司違法嗎？勞基法 1 分鐘自我檢查｜餘白小舖</title>
+<meta name="description" content="免費、不用登入、不收資料：勾選你在公司遇到的事，1 分鐘看出哪幾件依勞動基準法可能有問題，附條文原文連結和下一步。業績扣薪、加班費、責任制、調職、離職賠錢、競業條款都能查。">
+<style>
+:root{--bg:#faf8f4;--ink:#2b2724;--sub:#6b625a;--line:#e6dfd5;--accent:#8a3b2e;--soft:#f3e7e2;--ok:#2f6b4f;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}.logo{font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+h1{font-size:30px;line-height:1.35;margin:36px 0 10px}.lead{color:var(--sub);margin:0 0 18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;cursor:pointer}
+.q input{margin-top:7px;width:18px;height:18px;flex:none}.q b{display:block}.q span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--accent)}
+#result{margin-top:22px}
+.hit{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.hit a{color:var(--accent)}.none{background:var(--card);border-left:4px solid var(--ok);border-radius:8px;padding:12px 14px}
+.next{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:16px}
+.next ol{margin:6px 0 0;padding-left:20px}
+.cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--sub);margin-top:22px}
+footer{margin-top:40px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../shop.html?utm_source=laborcheck&amp;utm_campaign=shop">餘白小舖</a></div></header>
+<main class="wrap">
+  <h1>我的公司違法嗎？<br>勞基法 1 分鐘自我檢查</h1>
+  <p class="lead">勾選你在公司真的遇到的事，按「看結果」。免費、不用登入，勾選內容只留在你的手機裡、不會傳出去。</p>
+
+  <form id="f">
+    <label class="q"><input type="checkbox" value="pay"><div><b>業績沒達標，就被扣底薪或扣掉已經說好的錢</b><span>例如月初才公告「沒到業績扣 3,000」</span></div></label>
+    <label class="q"><input type="checkbox" value="ot"><div><b>常常加班，卻沒有加班費</b><span>下班時間到了還要留下來顧客人、開會</span></div></label>
+    <label class="q"><input type="checkbox" value="resp"><div><b>公司說你是「責任制」，所以沒有加班費</b><span>但你沒簽過書面約定，也不知道有沒有報備</span></div></label>
+    <label class="q"><input type="checkbox" value="record"><div><b>想看自己的打卡紀錄，公司不給</b><span>或說紀錄「不能提供」</span></div></label>
+    <label class="q"><input type="checkbox" value="move"><div><b>被調到很遠的分店，或改做原本沒談的工作，條件變差</b><span>薪水變少、通勤變很遠、做不來的職務</span></div></label>
+    <label class="q"><input type="checkbox" value="min"><div><b>離職時被要求賠「訓練費」或違約金</b><span>公司其實沒出培訓費用，也沒給過補償</span></div></label>
+    <label class="q"><input type="checkbox" value="noncomp"><div><b>離職後被要求一段時間不能到同業工作</b><span>公司沒有給你任何補償</span></div></label>
+    <label class="q"><input type="checkbox" value="late"><div><b>公司拖欠薪水，或常常沒照約定發</b><span>獎金、抽成講好了卻一直不給</span></div></label>
+    <label class="q"><input type="checkbox" value="retal"><div><b>你申訴或反映之後，就被減薪、調職或刁難</b><span>向公司、勞工局或勞檢反映過</span></div></label>
+    <div class="cta"><button class="btn" type="submit">看結果</button></div>
+  </form>
+
+  <div id="result" hidden></div>
+
+  <p class="note">這是依《勞動基準法》條文整理的自我檢查，幫你看出「哪裡可能有問題、要先留什麼證據」；不是律師或法院的判斷，也不提供個案法律意見。條文以全國法規資料庫為準（查證日 2026-12-02）。</p>
+</main>
+<footer><div class="wrap">餘白小舖（個人工作室）｜<a href="../labor.html?utm_source=laborcheck">醫美員工勞權檢查</a>｜<a href="../dispute.html?utm_source=laborcheck">醫美糾紛自救</a>｜<a href="../privacy.html">隱私權政策</a></div></footer>
+<script>
+const L = (flno) => `https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=${flno}`;
+const RULES = {
+  pay:   {t: "扣底薪、扣說好的錢", law: "勞動基準法第 22 條、第 26 條", url: L("22"), why: "工資應全額直接給付勞工；雇主不得預扣勞工工資作為違約金或賠償費用。", keep: "薪資單、公告或群組訊息截圖、當初談好的薪資條件"},
+  ot:    {t: "加班沒有加班費", law: "勞動基準法第 24 條", url: L("24"), why: "延長工時前 2 小時應加給 1/3 以上、再 2 小時加給 2/3 以上。", keep: "打卡紀錄、排班表、主管要求留下的訊息"},
+  resp:  {t: "被說是「責任制」", law: "勞動基準法第 84-1 條", url: L("84-1"), why: "責任制必須是中央主管機關核定公告的工作者，還要有勞雇書面約定、報請當地主管機關核備，三樣缺一不可。", keep: "你簽過的勞動契約（看有沒有責任制約定）"},
+  record:{t: "拿不到打卡紀錄", law: "勞動基準法第 30 條", url: L("30"), why: "雇主應置備出勤紀錄並保存五年、逐日記載至分鐘；勞工申請副本或影本，雇主不得拒絕。", keep: "你提出申請的訊息或信件"},
+  move:  {t: "調職、改職務、條件變差", law: "勞動基準法第 10-1 條", url: L("10-1"), why: "調動要符合五原則：經營所必須且無不當動機、工資與勞動條件不作不利變更、體能技術可勝任、地點過遠應予協助、考量家庭生活利益。", keep: "調動通知、調動前後的薪資與班表"},
+  min:   {t: "離職要賠訓練費或違約金", law: "勞動基準法第 15-1 條", url: L("15-1"), why: "約定最低服務年限，必須雇主有出培訓費用或提供合理補償，而且不得逾合理範圍，否則約定無效。", keep: "合約裡的最低服務年限條款、公司有沒有付過培訓費用的紀錄"},
+  noncomp:{t: "離職後不能去同業", law: "勞動基準法第 9-1 條", url: L("9-1"), why: "離職後競業禁止要同時符合四要件（正當營業利益、能接觸營業秘密、範圍合理、合理補償），最長二年，違反無效。", keep: "合約裡的競業條款、公司有沒有給補償"},
+  late:  {t: "拖欠薪水、不照約發", law: "勞動基準法第 14 條", url: L("14"), why: "雇主不依約給付工作報酬，勞工得不經預告終止契約，應自知悉之日起三十日內為之。", keep: "每月入帳紀錄、獎金或抽成的約定"},
+  retal: {t: "申訴後被報復", law: "勞動基準法第 74 條", url: L("74"), why: "勞工可以向雇主、主管機關或檢查機構申訴；雇主不得因此解僱、降調、減薪或其他不利處分，這類處分無效；主管機關要為申訴人身分保密。", keep: "申訴的時間與紀錄、之後被不利對待的訊息"}
+};
+const q = new URLSearchParams(location.search);
+const src = q.get("utm_source") || "direct";
+function track(slug, campaign) {
+  try { fetch("https://raresoul-pay.deepgill1004.workers.dev/api/hit", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body: JSON.stringify({event:"landing", slug, source: src, campaign})}); } catch (e) {}
+}
+document.getElementById("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const picked = [...document.querySelectorAll("#f input:checked")].map(i => i.value);
+  const r = document.getElementById("result");
+  let html = "";
+  if (!picked.length) {
+    html = `<div class="none"><b>你沒有勾選任何一項。</b><br>如果公司有其他讓你覺得不對勁的做法，可以寫下來讓我們幫你對照條文。</div>`;
+  } else {
+    html = `<h2 style="font-size:22px;margin:0 0 10px">依條文，這 ${picked.length} 件可能有問題</h2>`;
+    for (const k of picked) {
+      const x = RULES[k];
+      html += `<div class="hit"><b>${x.t}</b>｜<a href="${x.url}" target="_blank" rel="noopener">${x.law}</a><br>${x.why}<br><small>先留下：${x.keep}</small></div>`;
+    }
+  }
+  html += `<div class="next"><b>下一步</b><ol>
+    <li>先把上面「先留下」的東西截圖、存到雲端，不要只放在公司電腦或群組裡。</li>
+    <li>想問官方：勞動部勞工諮詢申訴專線 1955。</li>
+    <li>要正式處理：可以向勞務提供地的縣市政府勞工局申請勞資爭議調解（勞資爭議處理法第 9 條）。</li>
+  </ol></div>
+  <div class="cta">
+    <a class="btn alt" href="../labor.html?utm_source=laborcheck&utm_campaign=lc_${picked.length}#form">把我的情況做成專屬檢查表（NT$599）</a>
+    <a class="btn" href="../free/醫美新人合約地雷10條.pdf" target="_blank" rel="noopener">免費下載：合約地雷 10 條</a>
+  </div>
+  <p class="note">專屬檢查表：你寫下自己的情況，我們逐條對照條文，整理出哪裡站得住、要留哪些證據、可以找哪個官方單位，用 Email 寄給你。依官方規定整理的參考資料，不是律師意見。</p>`;
+  r.innerHTML = html; r.hidden = false;
+  r.scrollIntoView({behavior:"smooth", block:"start"});
+  track("yb-laborcheck-result", "n" + picked.length);
+});
+</script>
+<script src="../hit.js" data-page="laborcheck"></script>
+</body>
+</html>
