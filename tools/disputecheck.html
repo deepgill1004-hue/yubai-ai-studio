@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醫美出事了，下一步怎麼辦？1 分鐘自我檢查｜餘白小舖</title>
+<meta name="description" content="免費、不用登入、不收資料：勾選你遇到的狀況（術後異常、拿不到病歷、退費被拖、診所不回），1 分鐘看出依法規可以先做哪一步、要先留什麼證據，附全國法規資料庫條文連結。">
+<style>
+:root{--bg:#faf8f4;--ink:#2b2724;--sub:#6b625a;--line:#e6dfd5;--accent:#8a3b2e;--soft:#f3e7e2;--ok:#2f6b4f;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}.logo{font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+h1{font-size:30px;line-height:1.35;margin:36px 0 10px}.lead{color:var(--sub);margin:0 0 18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;cursor:pointer}
+.q input{margin-top:7px;width:18px;height:18px;flex:none}.q b{display:block}.q span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--accent)}
+#result{margin-top:22px}
+.hit{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.hit a{color:var(--accent)}.none{background:var(--card);border-left:4px solid var(--ok);border-radius:8px;padding:12px 14px}
+.next{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:16px}
+.next ol{margin:6px 0 0;padding-left:20px}
+.cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--sub);margin-top:22px}
+footer{margin-top:40px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../shop.html?utm_source=disputecheck&amp;utm_campaign=shop">餘白小舖</a></div></header>
+<main class="wrap">
+  <h1>醫美出事了，下一步怎麼辦？<br>1 分鐘自我檢查</h1>
+  <p class="lead">勾選你現在遇到的狀況，按「看下一步」。免費、不用登入，勾選內容只留在你的手機裡、不會傳出去。</p>
+
+  <form id="f">
+    <label class="q"><input type="checkbox" value="abnormal"><div><b>做完之後出現異常，跟當初說的不一樣</b><span>紅腫、疼痛、不對稱，或效果跟諮詢時講的差很多</span></div></label>
+    <label class="q"><input type="checkbox" value="record"><div><b>想拿病歷或同意書，診所拖延或不給</b><span>說「要問醫師」「不能提供」，或一直沒下文</span></div></label>
+    <label class="q"><input type="checkbox" value="noreply"><div><b>跟診所反映了，對方已讀不回或一直推</b><span>私訊、電話、現場都講過，沒有人出來說明</span></div></label>
+    <label class="q"><input type="checkbox" value="refund"><div><b>療程沒做完想退費，退款一直被拖</b><span>預付的堂數、套組，說好要退卻一直沒退</span></div></label>
+    <label class="q"><input type="checkbox" value="claim"><div><b>想要求賠償，或在考慮要不要告</b><span>醫療費、修復費用、工作損失</span></div></label>
+    <label class="q"><input type="checkbox" value="time"><div><b>事情已經過了一段時間，擔心現在處理太晚</b><span>幾個月、甚至一年以上</span></div></label>
+    <div class="cta"><button class="btn" type="submit">看下一步</button></div>
+  </form>
+
+  <div id="result" hidden></div>
+
+  <p class="note">這是依《醫療事故預防及爭議處理法》、《醫療法》、《消費者保護法》、《民法》條文整理的自我檢查，幫你看出「可以先做哪一步、要先留什麼證據」；不是醫療或法律專業人員的判斷，不提供個案法律意見，也不代辦任何程序。身體不舒服請先就醫。條文以全國法規資料庫為準（查證日 2026-12-02）。</p>
+</main>
+<footer><div class="wrap">餘白小舖（個人工作室）｜<a href="../dispute.html?utm_source=disputecheck">醫美糾紛自救</a>｜<a href="laborcheck.html?utm_source=disputecheck">勞基法自我檢查</a>｜<a href="../privacy.html">隱私權政策</a></div></footer>
+<script>
+const M = (p, flno) => `https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=${p}&flno=${flno}`;
+const RULES = {
+  abnormal: {t: "術後異常，想要診所說明", law: "醫療事故預防及爭議處理法第 6 條", url: M("L0020227","6"), why: "醫療機構應於醫療事故發生翌日起五個工作日內，向病人或家屬說明、溝通、關懷；診所可以指定專業人員或委由專業機構為之。", keep: "從今天起每天同一角度、同一光線拍照；就醫紀錄和收據；跟診所的所有對話截圖"},
+  record:   {t: "拿不到病歷或同意書", law: "醫療法第 71 條、醫療事故預防及爭議處理法第 10 條", url: M("L0020021","71"), why: "醫療機構應依病人要求提供病歷複製本，不得無故拖延或拒絕；醫療爭議發生時，應於申請翌日起七個工作日內提供病歷及同意書複製本。費用由申請人負擔。病歷至少保存七年（醫療法第 70 條）。", keep: "用書面或訊息提出申請，保留申請的日期和內容"},
+  noreply:  {t: "診所不回、一直推", law: "消費者保護法第 43 條", url: M("J0170001","43"), why: "消費爭議可以向企業經營者、消保團體或消費者服務中心申訴；企業經營者應於申訴之日起十五日內妥適處理，沒有妥適處理可以再向縣市消費者保護官申訴。", keep: "每一次反映的日期、方式、對方怎麼回（截圖）"},
+  refund:   {t: "退費被拖", law: "消費者保護法第 43 條、第 44 條", url: M("J0170001","44"), why: "先申訴，企業經營者應於十五日內妥適處理；申訴沒有獲得妥適處理，可以向直轄市或縣市消費爭議調解委員會申請調解。", keep: "合約或購買單、付款紀錄、已經做了幾堂的紀錄、說好要退的訊息"},
+  claim:    {t: "想要求賠償或提告", law: "醫療事故預防及爭議處理法第 15 條", url: M("L0020227","15"), why: "因醫療爭議提起民事訴訟前，應先依法申請調解；沒申請就起訴，法院會移付調解。調解程序不收取任何費用（第 30 條）；文件齊備後四十五日內開會、三個月內完成（第 14 條）；調解經法院核定後，同一事件不得再起訴（第 28 條）。", keep: "病歷複製本、照片時間軸、所有費用收據、請假或收入損失的證明"},
+  time:     {t: "擔心太晚", law: "民法第 197 條", url: M("B0000001","197"), why: "侵權行為的損害賠償請求權，自知道有損害及賠償義務人時起二年間不行使而消滅；自侵權行為時起超過十年也一樣。", keep: "記下你第一次發現問題的日期，以及當時的照片或就醫紀錄"}
+};
+const q = new URLSearchParams(location.search);
+const src = q.get("utm_source") || "direct";
+function track(slug, campaign) {
+  try { fetch("https://raresoul-pay.deepgill1004.workers.dev/api/hit", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body: JSON.stringify({event:"landing", slug, source: src, campaign})}); } catch (e) {}
+}
+document.getElementById("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const picked = [...document.querySelectorAll("#f input:checked")].map(i => i.value);
+  const r = document.getElementById("result");
+  let html = "";
+  if (!picked.length) {
+    html = `<div class="none"><b>你沒有勾選任何一項。</b><br>可以先下載免費的 72 小時證據清單，照著把該留的東西留好。</div>`;
+  } else {
+    html = `<h2 style="font-size:22px;margin:0 0 10px">依條文，你可以先做這 ${picked.length} 件事</h2>`;
+    for (const k of picked) {
+      const x = RULES[k];
+      html += `<div class="hit"><b>${x.t}</b>｜<a href="${x.url}" target="_blank" rel="noopener">${x.law}</a><br>${x.why}<br><small>先留下：${x.keep}</small></div>`;
+    }
+  }
+  html += `<div class="next"><b>下一步</b><ol>
+    <li>身體不舒服先就醫，留下就醫紀錄。</li>
+    <li>把上面「先留下」的東西截圖、存到雲端，不要只放在手機相簿或聊天室。</li>
+    <li>要正式處理：醫療爭議向直轄市或縣市主管機關組成的醫療爭議調解會申請調解（醫療事故預防及爭議處理法第 12、13 條）；退費、消費問題向縣市消費者保護官申訴。</li>
+  </ol></div>
+  <div class="cta">
+    <a class="btn" href="../free/醫美出事72小時證據清單.pdf" target="_blank" rel="noopener">免費下載：72 小時證據清單</a>
+    <a class="btn alt" href="../buy.html?slug=dispute-kit&utm_source=disputecheck&utm_campaign=dc_${picked.length}">完整自救包（NT$299）</a>
+    <a class="btn alt" href="../buy.html?slug=dispute-consult&utm_source=disputecheck&utm_campaign=dc_${picked.length}">自救包＋書面諮詢（NT$1,299）</a>
+  </div>
+  <p class="note">自救包：證據保全清單、申請病歷的寫法範本、調解與申訴流程圖、時間提醒、給診所的第一封溝通信範本，付款後馬上下載。自救包＋一次書面諮詢：照你寫的經過，整理一份你這件事的處理步驟（證據缺什麼、先找誰、怎麼說），2 個工作天內用 Email 寄給你。依官方規定整理的參考資料，不是個案法律意見、不代辦程序。</p>`;
+  r.innerHTML = html; r.hidden = false;
+  r.scrollIntoView({behavior:"smooth", block:"start"});
+  track("yb-disputecheck-result", "n" + picked.length);
+});
+</script>
+<script src="../hit.js" data-page="disputecheck"></script>
+</body>
+</html>
