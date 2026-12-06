@@ -14,3 +14,22 @@
     }).catch(function () {});
   } catch (e) {}
 })();
+
+// 12/6 互導：每一頁頁尾前放社群入口（原本整個網站沒有任何一個連回社群帳號的連結）。點了記一次 ybclick-follow。
+(function () {
+  try {
+    if (document.getElementById("yb-follow")) return;
+    var page = (document.currentScript && document.currentScript.dataset.page) || "page";
+    var box = document.createElement("div"); box.id = "yb-follow";
+    box.style.cssText = "max-width:920px;margin:28px auto 0;padding:16px 18px;border:1px solid #ecdfd3;border-radius:14px;background:#fff;font:15px/1.7 'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#2b2724";
+    var links = [["Threads @yubai.help.tw", "https://www.threads.com/@yubai.help.tw"], ["Instagram", "https://www.instagram.com/yubai.help.tw/"], ["16 型主題測驗 RareSoul", "https://deepgill1004-hue.github.io/raresoul-64-mvp/?utm_source=yubai_site&utm_campaign=crosslink"]];
+    box.innerHTML = "<b>每天一則醫美自保、勞權的白話整理，追蹤才不會漏：</b><br>" + links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener" style="color:#8a6d4b;margin-right:16px">' + l[0] + "</a>"; }).join("");
+    box.addEventListener("click", function (e) {
+      if (e.target.tagName !== "A") return;
+      fetch("https://raresoul-pay.deepgill1004.workers.dev/api/hit", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify({ event: "landing", slug: "ybclick-follow", source: page, campaign: e.target.textContent.slice(0, 20) }), keepalive: true }).catch(function () {});
+    });
+    var put = function () { var f = document.querySelector("footer"); if (f && f.parentNode) f.parentNode.insertBefore(box, f); else document.body.appendChild(box); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+  } catch (e) {}
+})();
