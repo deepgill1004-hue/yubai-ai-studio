@@ -24,7 +24,12 @@ const SITE = "https://deepgill1004-hue.github.io/yubai-ai-studio";
 const GOODS = {
   "dispute-kit": ["醫美糾紛自救包", 299, "6 頁 PDF：證據清單與每日紀錄表、病歷複製本申請書範本、給診所的第一封溝通信範本、調解與申訴流程圖、期限提醒表。付款完成馬上下載。"],
   "dispute-consult": ["自救包＋一次書面諮詢", 1299, "自救包 PDF 馬上下載；再填一張表寫下你的經過，2 個工作天內用 Email 寄給你這件事的處理步驟。"],
-  "labor-custom": ["專屬勞權檢查表", 599, "付款後填一張表寫下你的情況，2 個工作天內用 Email 寄給你逐條對應法規的專屬檢查表。"]
+  "labor-custom": ["專屬勞權檢查表", 599, "付款後填一張表寫下你的情況，2 個工作天內用 Email 寄給你逐條對應法規的專屬檢查表。"],
+  "face-basic": ["臉型＋髮型建議報告", 299, "付款後填一張表，再把 3 張照片寄給我們；3 個工作天內用 Email 寄給你臉型與五官量感分析、適合與不建議的髮型各 3 款。", "face"],
+  "face-full": ["臉型髮型＋個人色彩季型完整報告", 990, "臉型髮型報告全部內容，再加上個人色彩季型、12 色色卡、髮色、唇色與穿搭用色建議；3 個工作天內用 Email 寄給你。", "face"]
+};
+const CONSENT = {
+  face: "我已閱讀並同意<a href=\"terms.html\" target=\"_blank\">服務條款</a>與<a href=\"privacy.html\" target=\"_blank\">隱私權政策</a>。我了解這是<b>美感與造型建議，不是醫療評估，不推薦任何療程</b>；照片受光線影響，色彩判讀僅供參考。報告寄出後不適用七日無條件解除（寄出前可來信全額退款）。照片只用來做我的報告，交付後 30 天刪除。"
 };
 const q = new URLSearchParams(location.search), slug = q.get("slug"), g = GOODS[slug];
 const m = document.getElementById("m"), b = document.getElementById("b"), c = document.getElementById("c");
@@ -33,6 +38,7 @@ else {
   document.getElementById("t").textContent = g[0];
   document.getElementById("p").textContent = "NT$" + g[1].toLocaleString();
   document.getElementById("d").textContent = g[2];
+  if (g[3] && CONSENT[g[3]]) c.parentNode.querySelector("span").innerHTML = CONSENT[g[3]];
   const inApp = /Line\/|FBAN|FBAV|Instagram|Barcelona|Threads|MicroMessenger/i.test(navigator.userAgent);
   if (inApp) m.innerHTML = "<b>你現在是在 App 裡面開的，付款頁可能打不開：請按右上角「⋯」選「用瀏覽器開啟」。</b>";
 }

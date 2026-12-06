@@ -17,17 +17,20 @@ const box = document.getElementById("box");
 const MAIL = "deepgill1004@yahoo.com.tw";
 const FORM = {
   "dispute-paid": ["寫下你的經過", "做了什麼療程、什麼時候、後來的狀況、跟診所談過什麼、你希望的結果（退費、改善、說明清楚…）"],
-  "labor-paid": ["寫下你的情況", "你的職務與到職多久、合約或公司怎麼規定、實際發生什麼事（扣薪、業績、調職、逼離職…）、手上有哪些紀錄"]
+  "labor-paid": ["寫下你的情況", "你的職務與到職多久、合約或公司怎麼規定、實際發生什麼事（扣薪、業績、調職、逼離職…）、手上有哪些紀錄"],
+  "face-paid": ["告訴我們你想要的樣子", "平常的髮型和長度、想要的感覺（例如：顯臉小、氣質、俐落、可愛）、不能接受的（例如：不剪短、不染淺色）、常穿的顏色"]
 };
+const isFace = (d) => /^face-/.test(d.slug || "");
 function intakeForm(d) {
-  const plan = d.slug === "labor-custom" ? "labor-paid" : "dispute-paid", f = FORM[plan];
+  const plan = isFace(d) ? "face-paid" : d.slug === "labor-custom" ? "labor-paid" : "dispute-paid", f = FORM[plan];
+  const photo = isFace(d) ? `<p style="background:#f3ede4;border-radius:10px;padding:12px 14px;margin:14px 0 0"><b>送出後，請把 3 張照片寄到 ${MAIL}</b>（主旨寫訂單編號 ${order}）：① 正面、② 側面、③ 正面但頭髮全部往後撥露出額頭和髮際線。白天靠窗的自然光、不開美肌濾鏡、素顏或淡妝最準。</p>` : "";
   return `<h2 style="font-size:19px;margin-top:26px">${f[0]}</h2>
   <form id="f"><input name="name" required maxlength="40" placeholder="你的稱呼（可以用暱稱）">
   <input name="email" type="email" required maxlength="120" placeholder="Email（我們把整理好的內容寄到這裡）">
   <textarea name="note" rows="9" required minlength="20" maxlength="2000" placeholder="${f[1]}"></textarea>
   <p class="sub" style="margin:0">請不要寫身分證字號、地址、病歷號碼，也不用寫診所、公司或人的名字。</p>
   <label class="check"><input type="checkbox" name="consent" required><span>我同意餘白小舖為了這次服務蒐集我寫的內容（可能包含健康、工作相關資料），只用來回覆我、不公開、不轉給任何人，交付後 30 天刪除。</span></label>
-  <button class="btn" type="submit" style="justify-self:start">送出</button><div id="m" class="sub"></div></form>`;
+  <button class="btn" type="submit" style="justify-self:start">送出</button><div id="m" class="sub"></div></form>${photo}`;
 }
 async function load() {
   if (!/^RS[A-Z0-9]{18}$/.test(order)) { box.innerHTML = `<h1>找不到訂單編號</h1><p>如果你已經付款，請把綠界寄給你的付款通知轉寄到 ${MAIL}，我們會人工處理。</p>`; return; }
@@ -39,7 +42,8 @@ async function load() {
   let h = `<h1>付款完成，謝謝你</h1><p class="sub">商品：${d.title}｜NT$${d.amount.toLocaleString()}｜訂單 <code>${order}</code>（請截圖保存，之後下載或聯絡都用得到）</p>`;
   if (d.download) h += `<p><a class="btn" href="${API}/api/download/${order}">下載自救包 PDF</a></p><p class="sub">檔案在手機上可以用「檔案」App 打開；建議也存一份到雲端。</p>`;
   if (d.kind === "service") h += d.intakeDone ? `<p>你的表單已經收到了，我們會在 2 個工作天內寄到你留的 Email。要補充請直接寫信到 ${MAIL}，寫上訂單編號。</p>` : intakeForm(d);
-  h += `<p class="sub" style="margin-top:22px">這是依官方規定整理的參考資料，不是律師或醫師，不提供個案法律或醫療意見，也不代辦法律程序。如果身體狀況正在變差，請先就醫。</p>`;
+  h += isFace(d) ? `<p class="sub" style="margin-top:22px">這是美感與造型建議，不是醫療評估，也不推薦任何療程。照片只用來做你的報告，交付後 30 天刪除。</p>`
+    : `<p class="sub" style="margin-top:22px">這是依官方規定整理的參考資料，不是律師或醫師，不提供個案法律或醫療意見，也不代辦法律程序。如果身體狀況正在變差，請先就醫。</p>`;
   box.innerHTML = h;
   const f = document.getElementById("f");
   if (f) f.addEventListener("submit", async (e) => {
