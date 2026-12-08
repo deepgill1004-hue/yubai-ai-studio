@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廣告有沒有賺？ROAS、損益兩平試算（免費）｜餘白小舖</title>
+<meta name="description" content="填廣告花費、訂單數、客單價、毛利率，直接算出 ROAS、每張訂單的廣告成本、損益兩平的 ROAS，還有扣掉廣告費之後這一波是賺還是賠、還差幾張單才打平。資料只在你的瀏覽器裡算，不會送出。">
+<link rel="canonical" href="https://deepgill1004-hue.github.io/yubai-ai-studio/tools/roas.html">
+<style>
+:root{--bg:#faf8f4;--ink:#2b2724;--sub:#6b625a;--line:#e6dfd5;--card:#fff;--good:#2f6b3f;--bad:#a23b2a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}header{padding:18px 0;border-bottom:1px solid var(--line)}.logo{font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+h1{font-size:29px;line-height:1.4;margin:36px 0 10px}.lead{color:var(--sub);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:grid;gap:4px;font-size:15px;margin-bottom:12px}label small{color:var(--sub);font-size:13px}
+input{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:700;margin:6px 0}.pos{color:var(--good)}.neg{color:var(--bad)}
+.verdict{margin-top:14px;font-weight:600}
+.note{background:#f3ede4;border-radius:12px;padding:14px 18px;color:var(--sub);font-size:14px;margin-top:18px}
+h2{font-size:21px;margin:34px 0 8px}.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:600}
+footer{padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid var(--line);margin-top:40px}footer a{color:var(--sub)}
+@media (max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../shop.html?utm_source=roas_calc&amp;utm_campaign=shop">餘白小舖</a></div></header>
+<main class="wrap">
+<h1>廣告有沒有賺？ROAS、損益兩平試算</h1>
+<p class="lead">後台寫 ROAS 3，到底有沒有賺？要看你的毛利。填四個數字，直接看這一波扣掉廣告費是賺還是賠、ROAS 至少要多少才打平、還差幾張單。資料只在你的瀏覽器裡計算、不會送出。</p>
+
+<div class="grid">
+<div class="box">
+  <label>這一波廣告花費（元）<input id="spend" type="number" min="0" step="1" value="10000"></label>
+  <label>廣告帶來的訂單數<small>用你自己的訂單紀錄對，不要只看廣告後台歸因的數字</small><input id="orders" type="number" min="0" step="1" value="20"></label>
+  <label>平均客單價（元）<input id="aov" type="number" min="0" step="1" value="1200"></label>
+  <label>毛利率（%）<small>（售價－進貨或製作成本－平台手續費－運費包材）÷ 售價。賣 1,200、這些成本加起來 720，就是 40</small><input id="gm" type="number" min="0" max="100" step="0.1" value="40"></label>
+  <label>廣告點擊數（選填，填了才算轉換率和每次點擊成本）<input id="clicks" type="number" min="0" step="1" value=""></label>
+</div>
+
+<div class="box">
+  <div style="color:var(--sub)">扣掉廣告費之後，這一波</div>
+  <div class="big" id="profit">—</div>
+  <div id="sub" style="color:var(--sub)"></div>
+  <table style="margin-top:14px">
+    <tr><td>廣告帶來的營收</td><td id="r_rev"></td></tr>
+    <tr><td>ROAS（營收 ÷ 廣告費）</td><td id="r_roas"></td></tr>
+    <tr><td>損益兩平 ROAS（1 ÷ 毛利率）</td><td id="r_beroas"></td></tr>
+    <tr><td>每張訂單的廣告成本</td><td id="r_cpa"></td></tr>
+    <tr><td>每張訂單的毛利（最多能花的廣告成本）</td><td id="r_becpa"></td></tr>
+    <tr><td>打平要幾張訂單</td><td id="r_beorders"></td></tr>
+    <tr><td>轉換率（訂單 ÷ 點擊）</td><td id="r_cvr"></td></tr>
+    <tr><td>每次點擊成本</td><td id="r_cpc"></td></tr>
+  </table>
+  <p class="verdict" id="verdict"></p>
+</div>
+</div>
+
+<div class="note">
+  <b>怎麼算的</b><br>
+  ・營收＝訂單數 × 客單價；ROAS＝營收 ÷ 廣告費。<br>
+  ・損益兩平 ROAS＝1 ÷ 毛利率。毛利率 40%，ROAS 要到 2.5 才剛好不賠；毛利率 25% 要到 4。所以同樣 ROAS 3，有人賺、有人賠。<br>
+  ・每張訂單的毛利＝客單價 × 毛利率，這就是一張訂單最多能花的廣告成本；每張訂單的廣告成本超過它，賣越多賠越多。<br>
+  ・這一波賺賠＝營收 × 毛利率 － 廣告費。沒有算回購、沒有算人事房租；有回購的商品可以接受第一張單小賠，自己斟酌。<br>
+  這是試算工具，數字以你自己的帳為準。
+</div>
+
+<h2>每週都要從後台匯出、貼到試算表、再手算一次？</h2>
+<p>把廣告後台和訂單匯出的檔丟進去，就自動算好每一組廣告的 ROAS、每單成本、賺賠，這種重複的整理可以寫成 Excel 巨集或 Google 試算表自動化，一鍵跑完。代寫 NT$1,500 起，3 個工作天交件。</p>
+<a class="btn" id="cta" href="../shop.html?utm_source=roas_calc&amp;utm_medium=tool&amp;utm_campaign=excel">看代寫服務</a>
+</main>
+<footer><div class="wrap">餘白小舖（個人工作室）｜<a href="../shop.html?utm_source=roas_calc">逛餘白小舖</a>｜<a href="shopee.html?utm_source=roas_calc">蝦皮實拿利潤計算器</a>｜<a href="excel.html?utm_source=roas_calc">Excel 資料整理小工具</a>｜<a href="../terms.html">服務條款</a>｜<a href="../privacy.html">隱私權政策</a></div></footer>
+<script src="../hit.js" data-page="tool-roas"></script>
+<script>
+const $ = id => document.getElementById(id);
+const n = id => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+const money = x => (x < 0 ? "-NT$" : "NT$") + Math.abs(Math.round(x)).toLocaleString("zh-TW");
+function calc() {
+  const spend = n("spend"), orders = n("orders"), aov = n("aov"), gm = Math.min(n("gm"), 100) / 100, clicks = n("clicks");
+  const rev = orders * aov, profit = rev * gm - spend, unit = aov * gm;
+  const roas = spend > 0 ? rev / spend : null, beRoas = gm > 0 ? 1 / gm : null;
+  const cpa = orders > 0 ? spend / orders : null, beOrders = unit > 0 ? Math.ceil(spend / unit - 1e-9) : null;
+  $("r_rev").textContent = money(rev);
+  $("r_roas").textContent = roas === null ? "—" : roas.toFixed(2);
+  $("r_beroas").textContent = beRoas === null ? "—" : beRoas.toFixed(2);
+  $("r_cpa").textContent = cpa === null ? "—" : money(cpa);
+  $("r_becpa").textContent = unit > 0 ? money(unit) : "—";
+  $("r_beorders").textContent = beOrders === null ? "—" : beOrders.toLocaleString("zh-TW") + " 張";
+  $("r_cvr").textContent = clicks > 0 ? (orders / clicks * 100).toFixed(2) + "%" : "—";
+  $("r_cpc").textContent = clicks > 0 ? "NT$" + (spend / clicks).toFixed(1) : "—";
+  const ready = spend > 0 && aov > 0 && gm > 0;
+  $("profit").textContent = ready ? (profit >= 0 ? "賺 " : "賠 ") + money(Math.abs(profit)) : "—";
+  $("profit").className = "big " + (ready ? (profit >= 0 ? "pos" : "neg") : "");
+  $("sub").textContent = ready ? `營收 ${money(rev)} × 毛利率 ${(gm * 100).toFixed(1)}% － 廣告費 ${money(spend)}` : "先填廣告花費、客單價、毛利率";
+  let v = "";
+  if (ready) {
+    if (profit >= 0) v = `ROAS ${roas.toFixed(2)} 高過打平線 ${beRoas.toFixed(2)}，這一波有賺。每張訂單還有 ${money(unit - (cpa || 0))} 的空間。`;
+    else v = `ROAS ${roas.toFixed(2)} 低於打平線 ${beRoas.toFixed(2)}。同樣的花費要 ${beOrders} 張訂單才打平，還差 ${Math.max(0, beOrders - orders)} 張；或是每張訂單的廣告成本要壓到 ${money(unit)} 以下。`;
+  }
+  $("verdict").textContent = v; $("verdict").className = "verdict " + (ready ? (profit >= 0 ? "pos" : "neg") : "");
+}
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", calc));
+calc();
+$("cta").addEventListener("click", () => {
+  try { fetch("https://raresoul-pay.deepgill1004.workers.dev/api/hit", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" },
+    body: JSON.stringify({ event: "landing", slug: "ybclick-roas", source: new URLSearchParams(location.search).get("utm_source") || "direct", campaign: "excel" }) }).catch(() => {}); } catch (e) {}
+});
+</script>
+</body>
+</html>
