@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>淨樸 PUREPO｜保固卡</title>
+<style>
+  /* 成品 100×148mm，出血 3mm，外圍 7mm 放裁切角標 → 頁面 120×168mm */
+  @page { size: 120mm 168mm; margin: 0; }
+  :root{
+    --navy:#1F3A52; --slate:#4D6A82; --mist:#8FA7BA; --pale:#E6EDF2; --paper:#F8FAFB; --aqua:#3E9BB3;
+    --ink:#22313D; --grey:#6B7A86;
+    --serif:"Noto Serif TC","PMingLiU",serif;
+    --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  .sheet{position:relative;width:120mm;height:168mm;overflow:hidden;background:#fff;break-after:page;page-break-after:always}
+  .bleed{position:absolute;left:7mm;top:7mm;width:106mm;height:154mm;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+  .trim{position:absolute;left:10mm;top:10mm;width:100mm;height:148mm;pointer-events:none}
+  .marks{position:absolute;inset:0}
+  .abs{position:absolute}
+  svg{display:block}
+
+  /* ---------- 正面 ---------- */
+  .front{background:var(--paper)}
+  .logo{left:12mm;top:13mm;display:flex;align-items:center;gap:2.6mm}
+  .logo .zh{font-family:var(--serif);font-weight:700;font-size:15pt;color:var(--navy);letter-spacing:.14em;line-height:1}
+  .logo .en{font-size:5.4pt;letter-spacing:.42em;color:var(--slate);font-weight:600;margin-top:1.4mm;line-height:1}
+  .front .kicker{left:12.6mm;top:42mm;font-size:6.2pt;letter-spacing:.5em;color:var(--aqua);font-weight:700}
+  .front h1{left:11.4mm;top:47mm;font-family:var(--serif);font-weight:800;font-size:46pt;letter-spacing:.08em;color:var(--navy);line-height:1}
+  .front .tagline{left:12.8mm;top:72mm;font-size:9.6pt;line-height:1.75;color:var(--ink);font-weight:400;letter-spacing:.08em}
+  .front .tagline b{font-weight:700;color:var(--navy)}
+  .front .foot{left:12.6mm;bottom:12mm;color:#fff;font-size:5.8pt;letter-spacing:.24em;line-height:1.8;font-weight:500}
+  .front .foot b{display:block;font-size:6.6pt;letter-spacing:.3em;font-weight:700}
+  .front .no{right:12mm;bottom:12.4mm;color:rgba(255,255,255,.7);font-size:5pt;letter-spacing:.3em;text-align:right;line-height:1.8}
+
+  /* ---------- 背面 ---------- */
+  .back{background:#fff}
+  .hd{left:11mm;top:10.6mm;display:flex;align-items:baseline;gap:2mm;color:#fff}
+  .hd .zh{font-family:var(--serif);font-weight:700;font-size:10pt;letter-spacing:.14em}
+  .hd .en{font-size:4.8pt;letter-spacing:.4em;font-weight:600;opacity:.8}
+  .hd2{right:11mm;top:10.2mm;color:#fff;text-align:right}
+  .hd2 b{font-family:var(--serif);font-size:11pt;letter-spacing:.3em;font-weight:700}
+  .hd2 span{display:block;font-size:4.6pt;letter-spacing:.42em;opacity:.75;margin-top:.6mm}
+
+  .period{left:11mm;top:27mm;width:84mm;height:14mm;border-radius:2.6mm;background:var(--pale);display:flex;align-items:center;padding:0 5mm}
+  .period .lb{font-size:6pt;letter-spacing:.24em;line-height:1.5;color:var(--slate);font-weight:700;border-right:.3mm solid #C5D3DE;padding-right:3.4mm;margin-right:4.6mm}
+  .period .big{font-family:var(--serif);font-weight:800;color:var(--navy);font-size:24pt;line-height:1;letter-spacing:.02em}
+  .period .big small{font-size:10pt;margin-left:1mm;letter-spacing:.1em}
+  .period .desc{margin-left:5mm;font-size:6.4pt;line-height:1.65;color:var(--ink)}
+  .period .desc em{font-style:normal;color:var(--grey)}
+
+  .sec{left:11mm;font-size:6.6pt;font-weight:700;color:var(--navy);letter-spacing:.3em;display:flex;align-items:center;gap:2mm}
+  .sec i{display:block;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--aqua)}
+  .sec.x i{background:var(--mist)}
+  .sec small{font-size:4.6pt;color:var(--mist);letter-spacing:.32em;font-weight:600}
+
+  .fields{left:11mm;top:50mm;width:52mm}
+  .field{height:7.6mm;border-bottom:.25mm solid #B9C8D4;display:flex;align-items:flex-end;padding-bottom:1.3mm}
+  .field label{width:13mm;font-size:6.3pt;font-weight:700;color:var(--slate);letter-spacing:.14em}
+  .field .hint{font-size:5.6pt;color:#A8B6C1;letter-spacing:.2em;word-spacing:2.6mm}
+  .stamp{left:67mm;top:50.4mm;width:28mm;height:22.4mm;border:.3mm dashed #9DB1C1;border-radius:2.4mm;display:flex;align-items:flex-start;justify-content:center;padding-top:2.4mm}
+  .stamp span{font-size:5.6pt;color:var(--slate);letter-spacing:.3em;font-weight:700}
+  .stamp:after{content:"";position:absolute;left:50%;top:56%;width:11mm;height:11mm;margin:-5.5mm;border-radius:50%;border:.25mm solid #D8E2EA}
+
+  .list{left:11mm;width:84mm;list-style:none;counter-reset:n}
+  .list li{position:relative;padding-left:6mm;font-size:6.5pt;line-height:1.6;color:var(--ink);margin-bottom:1.25mm;counter-increment:n;letter-spacing:.02em}
+  .list li:before{content:counter(n);position:absolute;left:0;top:.35mm;width:3.6mm;height:3.6mm;border-radius:50%;
+     background:var(--navy);color:#fff;font-size:4.6pt;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+  .list.x li:before{background:#fff;color:var(--slate);box-shadow:inset 0 0 0 .25mm var(--mist)}
+  .note{left:11mm;top:122.4mm;font-size:5.4pt;color:var(--grey);letter-spacing:.06em}
+  .tel{left:11mm;bottom:9.4mm;color:#fff}
+  .tel span{display:block;font-size:5.4pt;letter-spacing:.36em;opacity:.8;font-weight:600;margin-bottom:.8mm}
+  .tel b{font-size:17pt;letter-spacing:.06em;font-weight:700;line-height:1}
+  .hours{right:11mm;bottom:10.2mm;color:#fff;font-size:5.6pt;line-height:1.8;text-align:right;letter-spacing:.12em;opacity:.85}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FB3C7"/><stop offset="1" stop-color="#1F3A52"/></linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE7EE"/><stop offset="1" stop-color="#C9D9E4"/></linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FB6C9"/><stop offset="1" stop-color="#5E8AA6"/></linearGradient>
+    <linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4C68"/><stop offset="1" stop-color="#18304A"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <symbol id="drop" viewBox="0 0 20 26">
+      <path d="M10 .6C12.6 5.4 19 11.4 19 16.6 19 21.8 15 25.4 10 25.4S1 21.8 1 16.6C1 11.4 7.4 5.4 10 .6z" fill="url(#dropG)"/>
+      <path d="M4.6 17.2c2.2-1.6 4.4-1.6 6.6 0s4.2 1.6 6.2 0" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M5.6 20.6c1.9-1.2 3.8-1.2 5.6 0s3.6 1.2 5.2 0" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="7" cy="11.4" rx="1.3" ry="2.4" fill="#fff" opacity=".55" transform="rotate(25 7 11.4)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= 正面 ================= -->
+<section class="sheet" data-w="100" data-h="148">
+  <div class="bleed front">
+    <svg class="abs" style="inset:0" viewBox="0 0 106 154" width="106mm" height="154mm">
+      <!-- 右上淡淡的水紋圓 -->
+      <circle cx="88" cy="26" r="30" fill="#EEF3F6"/>
+      <circle cx="88" cy="26" r="20" fill="none" stroke="#E0E9EF" stroke-width=".6"/>
+      <circle cx="88" cy="26" r="11" fill="none" stroke="#E0E9EF" stroke-width=".6"/>
+      <!-- 層疊水波 -->
+      <path d="M0 96c14-6 26-7 40-2s27 6 42-1 19-6 24-5v66H0z" fill="url(#w1)"/>
+      <path d="M0 106c12-3 22-1 34 3 14 5 28 4 42-3 11-5 20-6 30-3v51H0z" fill="url(#w2)" opacity=".9"/>
+      <path d="M0 118c16-5 30-3 44 2 15 5 30 4 44-2 7-3 13-4 18-3v39H0z" fill="url(#w3)"/>
+      <path d="M0 118c16-5 30-3 44 2 15 5 30 4 44-2 7-3 13-4 18-3" fill="none" stroke="#8FC7D6" stroke-width=".5" opacity=".8"/>
+      <!-- 氣泡 -->
+      <g fill="#fff">
+        <circle cx="78" cy="101" r="1.6" opacity=".7"/><circle cx="84" cy="94" r="1" opacity=".6"/>
+        <circle cx="90.5" cy="99" r="2.3" opacity=".45"/><circle cx="73" cy="92" r=".7" opacity=".7"/>
+        <circle cx="22" cy="131" r="1.2" opacity=".25"/><circle cx="28" cy="126" r=".7" opacity=".3"/>
+      </g>
+      <!-- 大水滴主視覺 -->
+      <use href="#drop" x="66" y="52" width="26" height="34"/>
+    </svg>
+    <div class="abs logo">
+      <svg width="6.6mm" height="8.6mm" viewBox="0 0 20 26"><use href="#drop"/></svg>
+      <div><div class="zh">淨樸</div><div class="en">PUREPO</div></div>
+    </div>
+    <div class="abs kicker">WARRANTY CARD</div>
+    <h1 class="abs">保固卡</h1>
+    <div class="abs tagline">每一杯水的安心，<br><b>我們陪你一起守著。</b></div>
+    <div class="abs foot"><b>淨樸 PUREPO 淨水器</b>產品保固服務・請與購買憑證一併妥善保存</div>
+  </div>
+  <div class="trim"></div>
+</section>
+
+<!-- ================= 背面 ================= -->
+<section class="sheet" data-w="100" data-h="148">
+  <div class="bleed back">
+    <svg class="abs" style="inset:0" viewBox="0 0 106 154" width="106mm" height="154mm">
+      <path d="M0 0h106v20.5c-12 2.6-22 2.4-34 .2s-24-2.6-38 .6C20 24.2 9 24 0 22z" fill="url(#w3)"/>
+      <path d="M0 22c9 2 20 2.2 34-.7 14-3.2 26-2.8 38-.6s22 2.4 34-.2" fill="none" stroke="#8FC7D6" stroke-width=".45"/>
+      <path d="M0 131c12-3.4 24-3 38 0s28 3 42-.6c10-2.6 18-3 26-1.6V154H0z" fill="url(#w3)"/>
+      <path d="M0 127.4c12-3 24-2.6 38 .2s28 2.6 42-.8c10-2.4 18-2.8 26-1.4" fill="none" stroke="#C9D9E4" stroke-width=".5"/>
+    </svg>
+    <div class="abs hd">
+      <svg width="4mm" height="5.2mm" viewBox="0 0 20 26" style="align-self:center"><use href="#drop"/></svg>
+      <span class="zh">淨樸</span><span class="en">PUREPO</span>
+    </div>
+    <div class="abs hd2"><b>保固卡</b><span>WARRANTY CARD</span></div>
+
+    <div class="abs period">
+      <div class="lb">保固<br>期間</div>
+      <div class="big">1<small>年</small></div>
+      <div class="desc">主機自購買日起算一年。<br><em>濾心等耗材不在保固範圍內。</em></div>
+    </div>
+
+    <div class="abs sec" style="top:45mm"><i></i>購買資料<small>PURCHASE INFO</small></div>
+    <div class="abs fields">
+      <div class="field"><label>購買日期</label><span class="hint">年 月 日</span></div>
+      <div class="field"><label>機　　型</label></div>
+      <div class="field"><label>序　　號</label></div>
+    </div>
+    <div class="abs stamp"><span>經銷商蓋章</span></div>
+
+    <div class="abs sec" style="top:77mm"><i></i>保固範圍<small>COVERED</small></div>
+    <ol class="abs list" style="top:82mm">
+      <li>保固期內正常使用下，主機本體因材料或製造瑕疵所生之故障，免費維修。</li>
+      <li>保固期內維修所需之零件與工資，不另收費。</li>
+      <li>經原廠檢測確認無法修復者，以同級品更換。</li>
+      <li>保固期內提供電話諮詢與故障排除協助。</li>
+    </ol>
+
+    <div class="abs sec x" style="top:102.8mm"><i></i>不在保固範圍<small>NOT COVERED</small></div>
+    <ol class="abs list x" style="top:107.8mm">
+      <li>濾心、濾材等耗材之正常消耗與定期更換。</li>
+      <li>未依說明書使用、自行拆裝或改裝所致之損壞。</li>
+      <li>天災、意外、電壓異常或水質超出使用規格所致之故障。</li>
+    </ol>
+    <div class="abs note">※ 送修時請出示本卡與購買憑證；本卡經塗改即失效。</div>
+
+    <div class="abs tel"><span>客服專線</span><b>0800-000-000</b></div>
+    <div class="abs hours">服務時間<br>週一至週五 09:00–18:00</div>
+  </div>
+  <div class="trim"></div>
+</section>
+
+<script>
+document.querySelectorAll('.sheet').forEach(s=>{
+  const W=+s.dataset.w,H=+s.dataset.h,S=7,B=3,O=S+B,PW=W+2*O,PH=H+2*O;
+  const xs=[O,O+W],ys=[O,O+H];let d='';
+  xs.forEach(x=>{d+=`M${x} 0.5V${S-1}M${x} ${PH-0.5}V${PH-S+1}`});
+  ys.forEach(y=>{d+=`M0.5 ${y}H${S-1}M${PW-0.5} ${y}H${PW-S+1}`});
+  s.insertAdjacentHTML('beforeend',`<svg class="marks" viewBox="0 0 ${PW} ${PH}" width="${PW}mm" height="${PH}mm"><path d="${d}" stroke="#000" stroke-width="0.1" fill="none"/></svg>`);
+});
+</script>
+</body>
+</html>
