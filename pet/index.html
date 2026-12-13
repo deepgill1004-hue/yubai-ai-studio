@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毛孩變身短片｜傳一張照片，拿到可以直接發 IG 的變身影片｜raresoul.tw</title>
+<meta name="description" content="傳一張毛孩照片，選聖誕、3D 動畫或奇幻英雄，AI 照牠的花色和表情變身，做成 9 秒直式前後對照短片＋高畫質圖。NT$99，付款後自動製作，通常 30 分鐘內好。">
+<meta property="og:title" content="你家毛孩也能變身｜毛孩變身短片 NT$99">
+<meta property="og:description" content="傳一張照片，拿到可以直接發 IG、抖音的變身短片。">
+<meta property="og:image" content="https://deepgill1004-hue.github.io/yubai-ai-studio/pet/demo/cover.jpg">
+<style>
+:root{--bg:#fbf7f2;--ink:#2a2422;--sub:#6a5f57;--line:#ecdfd3;--red:#b3262e;--green:#1f5d45;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:14px 0;border-bottom:1px solid var(--line)}.logo{font-weight:700;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+h1{font-size:30px;line-height:1.35;margin:22px 0 8px}.lead{color:var(--sub);font-size:17px;margin:0 0 14px}
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.demos video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+.cap{font-size:13px;color:var(--sub);text-align:center}
+section{padding:26px 0;border-top:1px solid var(--line)}h2{font-size:22px;margin:0 0 10px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:center;font-weight:700}
+.theme input{display:none}.theme.on{border-color:var(--red);color:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.pick{display:block;border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:var(--sub)}
+.pick img{max-width:100%;max-height:320px;border-radius:10px;display:block;margin:0 auto}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--sub)}.check input{margin-top:6px}
+.btn{display:block;width:100%;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.btn[disabled]{opacity:.5}
+.msg{font-size:15px;color:var(--green)}.err{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.step b{display:block;color:var(--green)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+footer{padding:26px 0 40px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}footer a{color:var(--sub)}
+@media(max-width:620px){h1{font-size:25px}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../index.html">raresoul.tw × 餘白小舖</a></div></header>
+<main class="wrap">
+<h1>你家毛孩也能變身｜傳一張照片，拿到能直接發 IG 的變身短片</h1>
+<p class="lead">AI 照牠的花色、表情變成聖誕版、3D 動畫版或奇幻英雄版，做成 9 秒直式「前後對照」短片，加一張高畫質圖。<b>NT$99</b>，付款後自動製作，通常 30 分鐘內好。</p>
+<div class="demos">
+  <div><video src="demo/xmas.mp4" poster="demo/xmas.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap">聖誕版</div></div>
+  <div><video src="demo/toon3d.mp4" poster="demo/toon3d.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap">3D 動畫版</div></div>
+  <div><video src="demo/hero.mp4" poster="demo/hero.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="cap">奇幻英雄版</div></div>
+</div>
+<p class="cap">示範片裡的「原本照片」也是 AI 生成的；你的成品用你自己傳的照片。</p>
+
+<section id="order">
+<h2>開始變身</h2>
+<div class="box">
+  <div class="themes" id="themes">
+    <label class="theme on"><input type="radio" name="theme" value="xmas" checked>聖誕版</label>
+    <label class="theme"><input type="radio" name="theme" value="toon3d">3D 動畫版</label>
+    <label class="theme"><input type="radio" name="theme" value="hero">奇幻英雄版</label>
+  </div>
+  <label class="pick" id="pick"><input type="file" id="file" accept="image/*" hidden><span id="pickTxt">點這裡選一張毛孩照片<br><small>正面、牠清楚、只有一隻最好</small></span></label>
+  <label class="check"><input type="checkbox" id="consent"><span>照片是我自己拍的或已取得同意；同意<a href="../terms.html" target="_blank">服務條款</a>與<a href="../privacy.html" target="_blank">隱私權政策</a>。照片只拿來做這支短片，30 天後自動刪除。</span></label>
+  <button class="btn" id="go" disabled>上傳照片並付款 NT$99</button>
+  <div class="msg" id="msg"></div>
+</div>
+</section>
+
+<section>
+<h2>怎麼拿到</h2>
+<div class="steps">
+  <div class="step"><b>1. 傳照片、選版本</b>照片在你的手機上先縮小再傳，不用原檔。</div>
+  <div class="step"><b>2. 付款 NT$99</b>綠界信用卡、Apple Pay，付完自動回到取件頁。</div>
+  <div class="step"><b>3. 拿影片和圖</b>做好就出現在取件頁，可直接下載；取件頁網址就是你的取件連結。</div>
+</div>
+</section>
+
+<section>
+<h2>常見問題</h2>
+<details><summary>多久會好？</summary>通常 30 分鐘內；遇到排隊或深夜可能比較久，最晚 24 小時內。取件頁會自己更新。</details>
+<details><summary>畫不出來怎麼辦？</summary>照片看不清楚毛孩時，取件頁會請你換一張，免費重做。換照片也做不出來，寫信到 deepgill1004@yahoo.com.tw 辦理退款。</details>
+<details><summary>照片會拿去做別的嗎？</summary>不會。照片和成品只存在付款系統的雲端儲存，只用來做你的這一支，30 天後自動刪除，不放進作品集、不拿去訓練模型。</details>
+<details><summary>可以發在自己的 IG、抖音嗎？</summary>可以，個人分享隨意用。影片右下角有小小的 raresoul.tw，最後一秒有帳號字條。成品是 AI 生成，發的時候建議標註「AI 生成」。</details>
+<details><summary>有發票嗎？</summary>個人工作室，不開立統一發票，可提供收據。</details>
+</section>
+</main>
+<footer><div class="wrap">餘白小舖（個人工作室）｜聯絡：deepgill1004@yahoo.com.tw｜<a href="../terms.html">服務條款</a>｜<a href="../privacy.html">隱私權政策</a></div></footer>
+<script>
+const API = "https://raresoul-pay.deepgill1004.workers.dev";
+const SITE = "https://deepgill1004-hue.github.io/yubai-ai-studio";
+const q = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+let blob = null;
+const inApp = /Line\/|FBAN|FBAV|Instagram|Barcelona|Threads|MicroMessenger/i.test(navigator.userAgent);
+
+document.querySelectorAll(".theme input").forEach((r) => r.addEventListener("change", () => {
+  document.querySelectorAll(".theme").forEach((l) => l.classList.toggle("on", l.querySelector("input").checked));
+}));
+function ready() { $("go").disabled = !!window.__closed || !(blob && $("consent").checked); }
+$("consent").addEventListener("change", ready);
+
+// 在手機上先縮到長邊 1280、轉成 JPEG，再傳
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+  const s = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  if (Math.min(c.width, c.height) < 300) throw new Error("照片太小了，請換一張清楚一點的");
+  return await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
+}
+$("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  $("msg").textContent = ""; $("msg").className = "msg";
+  try {
+    blob = await shrink(f);
+    $("pickTxt").innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="你選的照片"><small>點這裡可以換一張</small>`;
+  } catch (err) { blob = null; $("msg").textContent = err.message || "這張照片讀不到，請換一張"; $("msg").className = "msg err"; }
+  ready();
+});
+function b64(b) { return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(b); }); }
+
+async function checkout(job) {
+  const r = await fetch(API + "/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug: "petfx", code: "-", job, site: SITE, campaign: q.get("utm_campaign") || "pet", source: q.get("utm_source") || "direct" }) });
+  const d = await r.json();
+  if (!r.ok || !d.action) throw new Error(d.error || "建立訂單失敗");
+  const f = document.createElement("form"); f.method = "POST"; f.action = d.action;
+  for (const [k, v] of Object.entries(d.fields)) { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); }
+  document.body.appendChild(f);
+  $("msg").innerHTML = `照片收到了，訂單 NT$${d.fields.TotalAmount}。` +
+    (inApp ? "<br><b class='err'>你現在是在 App 裡面開的，付款頁可能打不開：請按右上角「⋯」選「用瀏覽器開啟」，在瀏覽器裡再按一次下面的按鈕（照片不用重傳）。</b>" : "") +
+    "<br><button class='btn' style='margin-top:10px' onclick='document.forms[document.forms.length-1].submit()'>前往綠界付款</button>";
+}
+
+$("go").addEventListener("click", async () => {
+  $("go").disabled = true; $("msg").className = "msg"; $("msg").textContent = "照片上傳中…";
+  try {
+    const theme = document.querySelector(".theme input:checked").value;
+    const r = await fetch(API + "/api/pet/upload", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ photo: await b64(blob), theme, campaign: q.get("utm_campaign") || "pet", source: q.get("utm_source") || "direct" }) });
+    const d = await r.json();
+    if (!r.ok || !d.job) throw new Error(d.error || "上傳失敗");
+    // 網址記下 job：在 App 裡改用瀏覽器開，照片不用重傳
+    const u = new URL(location.href); u.searchParams.set("job", d.job); history.replaceState(null, "", u);
+    await checkout(d.job);
+  } catch (err) { $("msg").textContent = err.message || "出錯了，請再試一次"; $("msg").className = "msg err"; $("go").disabled = false; }
+});
+
+// 付款程式還沒開毛孩路由時（回 not found），先關掉按鈕，不讓人傳到一半失敗
+fetch(API + "/api/pet/status/RS000000000000000000").then((r) => r.json()).then((d) => {
+  if (d && d.error === "not found") {
+    window.__closed = true; $("go").disabled = true;
+    $("go").textContent = "準備中，今天之內開放";
+    $("msg").textContent = "下單系統正在上線，先追蹤 IG @raresoul.tw，開放時會發限動。";
+  }
+}).catch(() => {});
+
+// 從 App 換到瀏覽器開：網址帶 job 就直接到付款這一步
+if (/^[a-f0-9]{24}$/.test(q.get("job") || "")) {
+  $("consent").checked = true;
+  $("pickTxt").textContent = "照片已經傳過了";
+  checkout(q.get("job")).catch((err) => { $("msg").textContent = err.message; $("msg").className = "msg err"; });
+  location.hash = "order";
+}
+</script>
+<script src="../hit.js" data-page="pet"></script>
+</body>
+</html>
