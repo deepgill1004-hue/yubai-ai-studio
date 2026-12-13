@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>衛教手冊內頁樣張｜古風俠女插圖＋排版</title>
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d2c4; font-family: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", serif; color: #3a2f28; }
+  .page { width: 148mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always; background: #f4ecdd; }
+  .page img.art { position: absolute; left: 0; top: 46mm; width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30mm); mask-image: linear-gradient(180deg, transparent 0, #000 30mm); }
+  .p1 img.art { top: 53mm; }
+  .p1 { background: #f3e9d7; } .p2 { background: #f2e7e1; }
+  .veil { position: absolute; left: 0; right: 0; top: 0; height: 112mm; }
+  .p1 .veil { background: linear-gradient(180deg, rgba(243,233,215,1) 0%, rgba(243,233,215,.9) 62%, rgba(243,233,215,0) 100%); }
+  .p2 .veil { background: linear-gradient(180deg, rgba(242,231,225,1) 0%, rgba(242,231,225,.9) 62%, rgba(242,231,225,0) 100%); }
+  .frame { position: absolute; inset: 6mm; border: .35mm solid rgba(120,86,60,.45); pointer-events: none; }
+  .frame::after { content: ""; position: absolute; inset: 1.1mm; border: .15mm solid rgba(120,86,60,.35); }
+  .txt { position: absolute; top: 14mm; left: 14mm; }
+  .p1 .txt { width: 104mm; }
+  .p2 .txt { width: 86mm; }
+  .no { display: inline-flex; align-items: center; gap: 2.2mm; font-size: 9.5pt; letter-spacing: .35em; color: #8a4a3a; }
+  .no::before { content: ""; width: 9mm; height: .3mm; background: #8a4a3a; }
+  h1 { font-size: 25pt; line-height: 1.28; font-weight: 700; letter-spacing: .06em; margin: 3mm 0 4mm; color: #2f2520; }
+  h1 em { font-style: normal; color: #a13d32; }
+  p.lead { font-size: 10.6pt; line-height: 1.85; letter-spacing: .03em; }
+  ul { list-style: none; margin-top: 4.5mm; }
+  li { font-size: 10.2pt; line-height: 1.7; padding: 1.8mm 0 1.8mm 8.5mm; position: relative; border-top: .2mm solid rgba(120,86,60,.28); }
+  li:last-child { border-bottom: .2mm solid rgba(120,86,60,.28); }
+  li b { position: absolute; left: 0; top: 1.9mm; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: #a13d32; color: #fbf3e6; font-size: 8pt; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .seal { position: absolute; width: 13mm; height: 13mm; background: #a13d32; color: #fbf3e6; font-size: 11pt; line-height: 1.12; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 1.4mm; letter-spacing: .05em; opacity: .92; }
+  .seal { right: 14mm; top: 14mm; }
+  .foot { position: absolute; bottom: 9.5mm; left: 13mm; right: 13mm; display: flex; justify-content: space-between; font-size: 7.6pt; letter-spacing: .18em; color: rgba(58,47,40,.78); }
+  .foot span { background: rgba(246,239,225,.78); padding: .6mm 2mm; border-radius: 1mm; }
+</style>
+</head>
+<body>
+<section class="page p1">
+  <img class="art" src="art/a1b.png" alt="">
+  <div class="veil"></div>
+  <div class="frame"></div>
+  <div class="txt">
+    <div class="no">第 三 式</div>
+    <h1>行走江湖，<br>先學會<em>遮陽</em></h1>
+    <p class="lead">日曬是玫瑰斑很常見的誘發因子。出門這三件事，一年四季都要做。</p>
+    <ul>
+      <li><b>一</b>帽子、陽傘隨身帶，正午盡量走在陰影下。</li>
+      <li><b>二</b>選溫和、適合敏感肌的防曬，出門前擦好。</li>
+      <li><b>三</b>洗臉用溫水，輕輕洗，不用力搓。</li>
+    </ul>
+  </div>
+  <div class="seal">遮<br>陽</div>
+  <div class="foot"><span>玫瑰斑衛教手冊｜內頁樣張</span><span>05</span></div>
+</section>
+<section class="page p2">
+  <img class="art" src="art/a2.png" alt="">
+  <div class="veil"></div>
+  <div class="frame"></div>
+  <div class="txt">
+    <div class="no">第 五 式</div>
+    <h1>這一杯，<br>今天先<em>不喝</em></h1>
+    <p class="lead">熱飲、酒精、辛辣食物，都可能讓臉更容易泛紅。每個人的誘發因子不一樣。</p>
+    <ul>
+      <li><b>一</b>熱茶熱湯放涼一點再喝。</li>
+      <li><b>二</b>寫下哪些東西吃了會紅，找出自己的地雷。</li>
+      <li><b>三</b>反覆泛紅、刺痛，回診請皮膚科醫師評估。</li>
+    </ul>
+  </div>
+  <div class="seal">忌<br>口</div>
+  <div class="foot"><span>玫瑰斑衛教手冊｜內頁樣張</span><span>09</span></div>
+</section>
+</body>
+</html>
