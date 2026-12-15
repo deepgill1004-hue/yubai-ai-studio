@@ -86,6 +86,9 @@ const SITE = "https://deepgill1004-hue.github.io/yubai-ai-studio";
 const q = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 let blob = null;
+// 2026-12-15：自動交件的電腦換機、鑰匙還沒補上 → 先停收單（改回 false 就恢復；恢復前 tools/petfx.py run 要先跑到結束碼 0）
+const PAUSED = true;
+if (PAUSED) window.__closed = true;
 const inApp = /Line\/|FBAN|FBAV|Instagram|Barcelona|Threads|MicroMessenger/i.test(navigator.userAgent);
 
 document.querySelectorAll(".theme input").forEach((r) => r.addEventListener("change", () => {
@@ -118,6 +121,7 @@ $("file").addEventListener("change", async (e) => {
 function b64(b) { return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(b); }); }
 
 async function checkout(job) {
+  if (PAUSED) throw new Error("暫停收單中，這次不會扣款。");
   const r = await fetch(API + "/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ slug: "petfx", code: "-", job, site: SITE, campaign: q.get("utm_campaign") || "pet", source: q.get("utm_source") || "direct" }) });
   const d = await r.json();
@@ -143,6 +147,11 @@ $("go").addEventListener("click", async () => {
     await checkout(d.job);
   } catch (err) { $("msg").textContent = err.message || "出錯了，請再試一次"; $("msg").className = "msg err"; $("go").disabled = false; }
 });
+
+if (PAUSED) {
+  $("go").disabled = true; $("go").textContent = "暫停收單";
+  $("msg").textContent = "自動製作系統維護中，暫停收單，這段時間不會收款。恢復後這個按鈕會重新開放。";
+}
 
 // 付款程式還沒開毛孩路由時（回 not found），先關掉按鈕，不讓人傳到一半失敗
 fetch(API + "/api/pet/status/RS000000000000000000").then((r) => r.json()).then((d) => {
