@@ -4,12 +4,18 @@
     var page = (document.currentScript && document.currentScript.dataset.page) || "page";
     var q = new URLSearchParams(location.search);
     var key = "yb.hit." + page;
+    // 12/16：網址沒帶 utm 時看從哪個網站來（只記網站名，不記搜尋字與完整網址）；之前 Google 進站全被記成 direct。
+    var ref = "";
+    try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+    if (ref === location.hostname) ref = "internal";
+    var m = ref.match(/(google|bing|yahoo|duckduckgo|chatgpt|perplexity|facebook|instagram|threads|pinterest|line)\./);
+    var src = q.get("utm_source") || (m ? (m[1] === "google" && /^(mail|docs|drive)\./.test(ref) ? "google-app" : m[1]) : ref.replace(/[^a-z0-9]/g, "-").slice(0, 40)) || "direct";
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, "1");
     fetch("https://raresoul-pay.deepgill1004.workers.dev/api/hit", {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify({ event: "landing", slug: "yb-" + page, source: q.get("utm_source") || "direct", campaign: q.get("utm_campaign") || "direct" }),
+      body: JSON.stringify({ event: "landing", slug: "yb-" + page, source: src, campaign: q.get("utm_campaign") || "direct" }),
       keepalive: true
     }).catch(function () {});
   } catch (e) {}
