@@ -9,6 +9,9 @@
     try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
     if (ref === location.hostname) ref = "internal";
     var m = ref.match(/(google|bing|yahoo|duckduckgo|chatgpt|perplexity|facebook|instagram|threads|pinterest|line)\./);
+    // 12/19：AI 搜尋來的人分開記（ai-chatgpt、ai-gemini…），用來看 GEO 有沒有帶人；gemini.google.com 以前會被算成 google。
+    var ai = ref.match(/(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|grok\.com|you\.com)$/);
+    if (ai) m = ["", "ai-" + ({"chat": "chatgpt"}[ai[1].split(".")[0]] || ai[1].split(".")[0])];
     var src = q.get("utm_source") || (m ? (m[1] === "google" && /^(mail|docs|drive)\./.test(ref) ? "google-app" : m[1]) : ref.replace(/[^a-z0-9]/g, "-").slice(0, 40)) || "direct";
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, "1");

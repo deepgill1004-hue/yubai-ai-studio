@@ -1,0 +1,41 @@
+# 餘白小舖
+
+> 台灣的免費線上小工具、醫美消費與醫美員工常見問題整理（每一條附法規出處）、節日圖免費下載，以及用照片做的客製貼圖與畫像。繁體中文。
+
+全部頁面目錄：https://deepgill1004-hue.github.io/yubai-ai-studio/all.html
+
+## 免費工具
+
+- [醫美廣告用語檢查器（免費）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/adcheck.html)：貼上醫美診所的貼文，自動標出保證療效、最、術前術後對比、優惠價這類常見醫療廣告紅線用語，並給可以改用的說法。免費、不用註冊，文字不會傳出你的瀏覽器。
+- [Excel 資料整理小工具（免費）：拆欄、轉置、多列併一行、擷取文字](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/excel.html)：從 Excel 複製一段資料貼上，一鍵把一格拆成多欄或多列、行列轉置、同一個名字的多列併成一行、從字串擷取數字或括號裡的字，結果直接貼回 Excel。免費、不用註冊，資料不會傳出你的瀏覽器。
+- [蝦皮實拿利潤計算器（2026/12/11 新制）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/shopee.html)：輸入售價、成本、分類費率，算出蝦皮成交手續費、促銷檔期加收、金流與系統處理費、蝦幣回饋活動服務費之後，你這一筆實際拿到多少、利潤率多少、售價至少要訂多少才不虧。費率照蝦皮賣家幫助中心官方公告。
+- [廣告有沒有賺？ROAS、損益兩平試算（免費）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/roas.html)：填廣告花費、訂單數、客單價、毛利率，直接算出 ROAS、每張訂單的廣告成本、損益兩平的 ROAS，還有扣掉廣告費之後這一波是賺還是賠、還差幾張單才打平。資料只在你的瀏覽器裡算，不會送出。
+- [我的公司違法嗎？勞基法 1 分鐘自我檢查](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/laborcheck.html)：免費、不用登入、不收資料：勾選你在公司遇到的事，1 分鐘看出哪幾件依勞動基準法可能有問題，附條文原文連結和下一步。業績扣薪、加班費、責任制、調職、離職賠錢、競業條款都能查。
+- [醫美出事了，下一步怎麼辦？1 分鐘自我檢查](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/disputecheck.html)：免費、不用登入、不收資料：勾選你遇到的狀況（術後異常、拿不到病歷、退費被拖、診所不回），1 分鐘看出依法規可以先做哪一步、要先留什麼證據，附全國法規資料庫條文連結。
+
+## 問題整理（附官方條文出處）
+
+- [醫美糾紛自救](https://deepgill1004-hue.github.io/yubai-ai-studio/dispute.html)：做完醫美出了問題、診所已讀不回、退費被拖？寫下你的經過，我們依醫療事故預防及爭議處理法等官方規定，整理成你這件事的處理步驟：先留哪些證據、可以找哪個官方管道。
+- [醫美員工勞權檢查](https://deepgill1004-hue.github.io/yubai-ai-studio/labor.html)：在醫美診所工作，業績扣薪、被調職、被逼著自己離職、離職要賠錢？寫下你的情況，我們依勞動基準法和官方規定，幫你整理成一張專屬檢查表，看哪裡站得住、下一步找誰。
+- [醫美糾紛怎麼辦？出事後先做的 5 件事](https://deepgill1004-hue.github.io/yubai-ai-studio/help/dispute-what-to-do.html)：醫美出了問題、跟診所談不攏，先保住身體、留證據、申請病歷複製本，再走醫療爭議調解。依醫療事故預防及爭議處理法整理，條文出處附在每一句旁邊。
+- [醫美術後出事怎麼辦？腫、痛、跟說好的不一樣](https://deepgill1004-hue.github.io/yubai-ai-studio/help/after-treatment-problem.html)：醫美術後一直沒消腫、不對稱、跟說好的不一樣，診所只說再等等？先就醫、每天拍照記錄、申請病歷和同意書複製本。依官方條文整理。
+- [醫美退費被拖怎麼辦？療程卡沒做完的申訴順序](https://deepgill1004-hue.github.io/yubai-ai-studio/help/refund.html)：醫美療程卡沒做完想退費，診所一直拖或扣很多？依消費者保護法，先向診所申訴、15 天內沒妥善處理再找縣市消保官，還可以申請消費爭議調解。
+- [醫美諮詢師被扣薪合法嗎？業績、違約金、離職賠錢先看這幾條](https://deepgill1004-hue.github.io/yubai-ai-studio/help/consultant-pay-deduction.html)：在醫美診所當諮詢師或護理師，被扣薪、預扣違約金、離職要賠培訓費？依勞動基準法整理：工資全額給付、不得預扣、出勤紀錄可以要副本，申訴管道與 1955 專線。
+- [醫美診所的病歷怎麼申請？複製本、同意書、要等幾天](https://deepgill1004-hue.github.io/yubai-ai-studio/help/medical-records.html)：想拿醫美療程的病歷和同意書，診所說不行或一直拖？依醫療法與醫療事故預防及爭議處理法：可以申請複製本、不得無故拖延，醫療爭議時 7 個工作日內要提供。
+- [醫美診所加班費怎麼算？被說是責任制先看這三件事](https://deepgill1004-hue.github.io/yubai-ai-studio/help/overtime-pay.html)：醫美診所護理師、諮詢師常常超時，加班費怎麼算、可不可以說是責任制？依勞動基準法整理：延長工時加給、出勤紀錄可要副本、責任制的三個條件。
+- [醫美診所離職要賠培訓費、違約金？綁約先看這三條](https://deepgill1004-hue.github.io/yubai-ai-studio/help/training-bond.html)：進醫美診所被要求簽最低服務年限，提前離職要賠培訓費、違約金，還被直接從薪水扣？依勞動基準法整理：最低服務年限的條件、不得預扣工資、工資全額給付。
+- [醫美診所競業禁止有效嗎？離職後不能去別家的四個條件](https://deepgill1004-hue.github.io/yubai-ai-studio/help/non-compete.html)：醫美診所合約寫離職後幾年內不能到附近診所上班？依勞動基準法第 9-1 條：競業禁止要四個要件都符合，最長 2 年，不符合的約定無效。
+- [醫美診所被調店、調職合法嗎？調動的五個原則](https://deepgill1004-hue.github.io/yubai-ai-studio/help/transfer.html)：醫美診所突然要你調到別家分店、換職位或降薪？依勞動基準法第 10-1 條，雇主調動勞工要符合五個原則；被不利處分可以申訴。
+
+## 免費下載
+
+- [替爸媽整理：長輩重要資訊表＋看診前問題清單](https://deepgill1004-hue.github.io/yubai-ai-studio/parents.html)：陪爸媽看診，一進診間就忘了要問什麼？把用藥、過敏、病史、聯絡人整理在一份 A4 可列印模板，再加看診前問題清單和看完診紀錄。先免費下載看診前問題清單。
+- [2027 行事曆免費下載（民國 116 年）一頁式 A4](https://deepgill1004-hue.github.io/yubai-ai-studio/calendar2027.html)：2027 年（民國 116 年）台灣行事曆一頁式 A4，PDF 與 PNG 免費下載、可直接列印。全年放假 121 天、3 天以上連假 9 個、補班 0 天，照人事行政總處辦公日曆表整理。
+- [羊年毛孩拜年圖免費下載：狗狗、貓咪 12 款新年圖（2027）](https://deepgill1004-hue.github.io/yubai-ai-studio/goat-pets.html)：2027 羊年貓狗拜年圖 12 款免費下載：柴犬、柯基、貴賓、法鬥、米克斯、橘貓、三花、虎斑、賓士貓。有拜年字的方形圖和透明去背 PNG，不用註冊、沒有浮水印。
+
+## 客製服務
+
+- [用你的照片做專屬 LINE 貼圖](https://deepgill1004-hue.github.io/yubai-ai-studio/stickers.html)：上傳一張你自己的照片，選 Q 版、日系水彩或美式粗線三種畫風，做成可以直接上架 LINE Creators Market 的專屬貼圖。8 張 NT$399 起，先看預覽再付款。
+- [傳 3 張照片，看懂你的臉型、適合的髮型與顏色](https://deepgill1004-hue.github.io/yubai-ai-studio/face.html)：上傳 3 張自然光照片，3 個工作天內收到你的臉型與五官量感分析、適合與不建議的髮型，以及個人色彩季型與用色建議。NT$299 起，全程線上。
+- [照你的照片畫的聖誕卡通畫像](https://deepgill1004-hue.github.io/yubai-ai-studio/xmas.html)：傳一張照片，照你的臉、髮型和毛孩的花色畫成聖誕卡通畫像，不是套版圖，附聖誕賀卡版本。先免費看預覽，滿意再付款：1 位 NT$299、全家最多 5 位 NT$499。12/21 前送照片，聖誕節前收到。
+- [用你或毛孩的照片做拜年 LINE 貼圖](https://deepgill1004-hue.github.io/yubai-ai-studio/stickers-cny.html)：一張你本人或家裡貓狗的照片，畫成拱手拜年、發紅包、吃包子的專屬 LINE 拜年貼圖。8 張 NT$399 起，先看預覽再付款；最晚 2027/1/10 下單。
