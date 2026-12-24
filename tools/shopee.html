@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>蝦皮實拿利潤計算器（2026/12/11 新制）｜餘白小舖</title>
-<meta name="description" content="輸入售價、成本、分類費率，算出蝦皮成交手續費、促銷檔期加收、金流與系統處理費、蝦幣回饋活動服務費之後，你這一筆實際拿到多少、利潤率多少、售價至少要訂多少才不虧。費率照蝦皮賣家幫助中心官方公告。">
+<meta name="description" content="輸入售價、成本、分類費率，算出扣掉蝦皮成交手續費、促銷檔期加收、免運專案方案一或方案二、金流與系統處理費之後，你這一筆實際拿到多少、利潤率多少、售價至少要訂多少才不虧。費率和 2027 年 3 月前的檔期日照蝦皮官方公告。">
 <link rel="canonical" href="https://deepgill1004-hue.github.io/yubai-ai-studio/tools/shopee.html">
 <style>
 :root{--bg:#faf8f4;--ink:#2b2724;--sub:#6b625a;--line:#e6dfd5;--card:#fff;--good:#2f6b3f;--bad:#a23b2a}
@@ -28,7 +28,7 @@ footer{padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid 
 <header><div class="wrap"><a class="logo" href="../shop.html?utm_source=shopee_calc&amp;utm_campaign=shop">餘白小舖</a></div></header>
 <main class="wrap">
 <h1>蝦皮實拿利潤計算器</h1>
-<p class="lead">賣一件到底賺多少？輸入售價和成本，扣掉成交手續費、促銷檔期加收、金流與系統處理費、蝦幣回饋活動服務費，直接看實拿和利潤率。照蝦皮 2026 年 12 月 11 日起的新制算，資料只在你的瀏覽器裡計算、不會送出。</p>
+<p class="lead">賣一件到底賺多少？輸入售價和成本，扣掉成交手續費、促銷檔期加收、免運專案服務費、金流與系統處理費，直接看實拿和利潤率。照蝦皮 2026 年 12 月 11 日起的新制算，資料只在你的瀏覽器裡計算、不會送出。</p>
 
 <div class="grid">
 <div class="box">
@@ -38,8 +38,10 @@ footer{padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid 
   <label>成本（每件進貨或製作成本）<input id="cost" type="number" min="0" step="1" value="200"></label>
   <label>買家付的運費<small>只用來算金流費；這筆是代收代付，不算你的收入</small><input id="ship" type="number" min="0" step="1" value="60"></label>
   <label>你自己負擔的運費、包材（每筆）<input id="selfship" type="number" min="0" step="1" value="0"></label>
-  <label>商品分類的基本費率（%）<small>每個分類不同，查官方表：<a href="https://seller.shopee.tw/edu/article/28804" target="_blank" rel="noopener">2026年12月成交手續費公告</a>文末四份 PDF</small><input id="base" type="number" min="0" max="30" step="0.1" placeholder="例：照官方表填" value=""></label>
-  <div class="inline"><input type="checkbox" id="promo"><label for="promo" style="margin:0;display:inline">這一筆是在蝦皮促銷檔期成立的</label></div>
+  <label>商品分類的基本費率（%）<small>先放 8%，是居家收納這一類。每個分類不同，換成你的：<a href="https://seller.shopee.tw/edu/article/28804" target="_blank" rel="noopener">2026年12月成交手續費公告</a>文末四份 PDF</small><input id="base" type="number" min="0" max="30" step="0.1" placeholder="例：照官方表填" value="8"></label>
+  <label>訂單成立日（選填，會自動判斷是不是檔期日）<small id="pdays"></small><input id="odate" type="date" min="2026-12-11"></label>
+  <div class="inline" style="margin-bottom:4px"><input type="checkbox" id="promo"><label for="promo" style="margin:0;display:inline">這一筆是在蝦皮促銷檔期日成立的</label></div>
+  <div id="pmsg" style="color:var(--sub);font-size:13px;margin-bottom:12px"></div>
   <label>蝦幣回饋方案<select id="coin">
     <option value="none">沒參加</option>
     <option value="long5">長期 5% 方案（活動服務費 1.5%）</option>
@@ -47,8 +49,12 @@ footer{padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid 
     <option value="long10">長期 10% 方案（活動服務費 3.0%）</option>
     <option value="short10">短期 10% 方案（活動服務費 3.0%）</option>
   </select></label>
-  <div class="inline"><input type="checkbox" id="freeship"><label for="freeship" style="margin:0;display:inline">有參加「免運及進階賣家專案」</label></div>
-  <label>免運及進階賣家專案費率（%）<small>勾了上面那格才算；依你報名的方案填</small><input id="fsrate" type="number" min="0" max="20" step="0.1" value=""></label>
+  <label>免運及進階賣家專案<small>沒有報名過的賣家，2026 年起系統會直接放進方案二。在賣家中心點「蝦皮活動」再點「已報名」，看得到自己是方案幾</small><select id="fsplan">
+    <option value="p2">方案二：滿 100 元每筆 65 元</option>
+    <option value="p1">方案一：每筆 6.5%</option>
+    <option value="cold">方案三、四的冷凍單：每筆 80 元</option>
+    <option value="none">沒參加（例如蝦皮小舖）</option>
+  </select></label>
   <label>買家付款方式<select id="pay">
     <option value="std">信用卡（不分期）、貨到付款、街口支付：2.5%</option>
     <option value="inst">信用卡分期、蝦拼晚點付（依期數，自己填）</option>
@@ -70,19 +76,22 @@ footer{padding:28px 0 44px;color:var(--sub);font-size:14px;border-top:1px solid 
     <tr><td>撥款大約（售出金額－平台費用）</td><td id="r_payout"></td></tr>
     <tr><td>成本＋自付運費包材</td><td id="r_cost"></td></tr>
   </table>
+  <p id="fscmp" style="margin:14px 0 0;font-size:15px"></p>
   <p id="be" style="margin-top:14px"></p>
   <p id="warn" class="neg" style="font-size:14px"></p>
 </div>
 </div>
 
 <div class="note">
-  <b>怎麼算的（官方原文整理，查證日期 2026-12-02）</b><br>
+  <b>怎麼算的（官方原文整理，查證日期 2026-12-25）</b><br>
   ・成交手續費＝單件售出金額 × 數量 × 分類基本費率；促銷檔期再加促銷檔期費率：一般賣家 +4%、商城賣家 +5%。促銷檔期當天有參加<b>長期</b>蝦幣回饋的免加收，短期方案照收。一般賣家單件以 NT$35,000 為上限計算，商城沒有上限。運費不列入。<br>
   ・金流與系統處理費：信用卡（分期與蝦拼晚點付除外）、貨到付款、街口支付＝平台交易金額（含運費）× 2.5%。蝦皮自己給的折扣（蝦皮優惠券、蝦幣折抵）也算進平台交易金額，這裡沒算進去，有用到的話金流費會再高一點。<br>
+  ・免運及進階賣家專案：方案一每筆收商品金額的 6.5%；方案二滿 100 元每筆固定 65 元，99 元以下收 6.5%；方案三、四的冷凍訂單滿 100 元每筆 80 元（優惠到 2027 年底，之後 85 元），99 元以下收 6.5%。商品金額是折扣後的單價乘數量，不含運費。沒報名的賣家，2026 年起視為同意加入方案二。每月第一筆會免收，這裡沒有扣掉。<br>
   ・蝦幣回饋活動服務費：5% 方案 1.5%、10% 方案 3.0%；同時參加「免運及進階賣家專案」與 10% 方案減 0.5%（變 2.5%）。<br>
   ・每一項費用各自四捨五入到元再相加。<br>
   出處：<a href="https://seller.shopee.tw/edu/article/28804" target="_blank" rel="noopener">蝦皮賣家幫助中心〈2026年12月成交手續費&amp;金流與系統處理費〉</a>（2026-11-19 發布，12/11 起生效；12/1 檔期仍是舊制，看<a href="https://seller.shopee.tw/edu/article/26470" target="_blank" rel="noopener">舊制說明</a>）。
-  促銷檔期日期：2026/12：1、11、12、17、18、25 日；2027/1：1、10、11、17、18、25 日（同一篇公告，檔期以蝦皮最新公告為準）。
+  免運專案看<a href="https://help.shopee.tw/portal/4/article/115749" target="_blank" rel="noopener">約定條款</a>（2026-12-11 修改）和<a href="https://seller.shopee.tw/edu/article/18733" target="_blank" rel="noopener">方案說明</a>。
+  促銷檔期日：2026/12：1、11、12、17、18、25 日；2027/1：1、10、11、17、18、25 日；2027/2：1、2、17、18、25 日；2027/3：1、2、3、17、18、25 日（同一篇公告，檔期以蝦皮最新公告為準）。
   這是試算工具，實際扣款以蝦皮賣家中心「我的進帳」為準。
 </div>
 
@@ -103,20 +112,28 @@ const $ = id => document.getElementById(id);
 const r0 = x => Math.round(x + 1e-9);
 const n = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
 const fmt = x => (x < 0 ? "-NT$" : "NT$") + Math.abs(x).toLocaleString("zh-TW");
+const FS1 = 6.5, FS2 = 65, COLD = 80;
+const DAYS = { "2026-12": [11, 12, 17, 18, 25], "2027-01": [1, 10, 11, 17, 18, 25], "2027-02": [1, 2, 17, 18, 25], "2027-03": [1, 2, 3, 17, 18, 25] };
+// 免運專案服務費：amount 是這筆訂單的商品金額（單價乘數量）；方案二和冷凍單滿 100 元收固定金額，99 元以下收 6.5%
+function fsFee(amount, plan) {
+  if (plan === "none") return 0;
+  if (plan === "p1" || amount < 100) return r0(amount * FS1 / 100);
+  return plan === "p2" ? FS2 : COLD;
+}
 function fees(price, o) {
   const cap = o.seller === "normal" ? Math.min(price, 35000) : price;
   const promoRate = o.promo && !o.coin.startsWith("long") ? (o.seller === "normal" ? 4 : 5) : 0;
   const fee = r0(cap * o.qty * (o.base + promoRate) / 100);
-  let coinRate = o.coin.endsWith("5") && o.coin !== "none" ? 1.5 : o.coin.endsWith("10") ? (o.freeship ? 2.5 : 3.0) : 0;
+  let coinRate = o.coin.endsWith("5") && o.coin !== "none" ? 1.5 : o.coin.endsWith("10") ? (o.fsplan !== "none" ? 2.5 : 3.0) : 0;
   const coin = r0(price * o.qty * coinRate / 100);
-  const fs = o.freeship ? r0(price * o.qty * o.fsrate / 100) : 0;
+  const fs = fsFee(price * o.qty, o.fsplan);
   const payRate = o.pay === "std" ? 2.5 : o.instrate;
   const pay = r0((price * o.qty + o.ship) * payRate / 100);
   return { fee, coin, fs, pay, total: fee + coin + fs + pay, promoRate, coinRate };
 }
 function opts() {
   return { seller: $("seller").value, qty: Math.max(1, Math.floor(n("qty"))), base: n("base"), promo: $("promo").checked,
-    coin: $("coin").value, freeship: $("freeship").checked, fsrate: n("fsrate"), pay: $("pay").value, instrate: n("instrate"), ship: n("ship") };
+    coin: $("coin").value, fsplan: $("fsplan").value, pay: $("pay").value, instrate: n("instrate"), ship: n("ship") };
 }
 function calc() {
   $("instl").style.display = $("pay").value === "inst" ? "grid" : "none";
@@ -129,10 +146,37 @@ function calc() {
   $("r_total").textContent = fmt(f.total); $("r_payout").textContent = fmt(sales - f.total); $("r_cost").textContent = fmt(cost);
   $("profit").textContent = fmt(profit); $("profit").className = "big " + (profit >= 0 ? "pos" : "neg");
   $("margin").textContent = sales > 0 ? `利潤率 ${(profit / sales * 100).toFixed(1)}%，平台費用佔售價 ${(f.total / sales * 100).toFixed(1)}%` : "";
-  let be = null; for (let p = 1; p <= 200000; p++) { if (p * o.qty - fees(p, o).total - cost >= 0) { be = p; break; } }
-  $("be").textContent = be ? `同樣條件下，售價至少要訂 NT$${be.toLocaleString("zh-TW")} 才不虧。` : "";
-  $("warn").textContent = $("base").value === "" ? "還沒填分類基本費率：成交手續費先用 0% 算，實拿會偏高。" : "";
+  const amt = price * o.qty;
+  $("fscmp").textContent = (o.fsplan === "p1" || o.fsplan === "p2") && amt > 0
+    ? `這一筆的免運專案，方案一收 ${fmt(fsFee(amt, "p1"))}，方案二收 ${fmt(fsFee(amt, "p2"))}。訂單平均不到 1,000 元，方案一比較省；超過 1,000 元，方案二比較省。30 天可以申請換一次。` : "";
+  $("be").textContent = beText(o, cost);
+  $("warn").textContent = $("base").value === "" ? "還沒填分類基本費率：成交手續費先用 0% 算，實拿會偏高。"
+    : baseTouched ? "" : "成交手續費先用 8% 算，記得換成你的分類。";
 }
+// 不虧的售價：方案二滿 100 元會突然多收，99 元不虧、120 元反而會虧，所以要往上多看一段
+function beText(o, cost) {
+  const ok = p => p * o.qty - fees(p, o).total - cost >= 0, m = x => "NT$" + x.toLocaleString("zh-TW");
+  let first = 0, loss = 0;
+  for (let p = 1; p <= 200000; p++) {
+    if (ok(p)) { if (!first) first = p; } else if (first) loss = p;
+    if (first && p > first + 300) break;
+  }
+  if (!first) return "";
+  if (loss - first <= 5) return `同樣條件下，售價至少要訂 ${m(Math.max(first, loss + 1))} 才不虧。`;
+  return `同樣條件下，售價 ${m(first)} 剛好不虧。可是訂單滿 100 元，免運專案就改收固定金額，要漲就直接訂 ${m(loss + 1)} 以上。`;
+}
+var baseTouched = false;
+$("base").addEventListener("input", () => { baseTouched = true; });
+$("pdays").textContent = "檔期日：" + Object.entries(DAYS).map(([k, v]) => k.replace("-0", "/").replace("-", "/") + "：" + v.join("、")).join("；");
+function byDate() {
+  const d = $("odate").value, m = $("pmsg"); if (!d) { m.textContent = ""; return; }
+  const [y, mo, da] = d.split("-").map(Number), days = DAYS[d.slice(0, 7)], t = `${y}/${mo}/${da}`;
+  if (d < "2026-12-11") { m.textContent = `${t} 還是舊費率，這裡算的是 2026/12/11 起的新制。`; return; }
+  if (!days) { m.textContent = `${t} 那個月的檔期日，這裡還沒有資料（目前到 2027/3），請自己勾。`; return; }
+  $("promo").checked = days.includes(da);
+  m.textContent = days.includes(da) ? `${t} 是檔期日，已經幫你勾好。` : `${t} 不是檔期日。`;
+}
+$("odate").addEventListener("input", byDate);
 document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", calc));
 calc();
 const API = "https://raresoul-pay.deepgill1004.workers.dev", q = new URLSearchParams(location.search);
