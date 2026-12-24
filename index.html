@@ -78,7 +78,7 @@ label{display:grid;gap:6px;font-size:15px}input,select,textarea{font:inherit;pad
 
 <section id="more"><style>#more ul{padding-left:20px;margin:0 0 16px}#more a{color:var(--ink);text-underline-offset:4px}</style><div class="wrap">
   <h2>免費工具與其他服務</h2>
-  <ul><li><a href="stickers-cny.html">用你或毛孩的照片做拜年 LINE 貼圖｜2027 春節</a></li><li><a href="stickers.html">用你的照片做專屬 LINE 貼圖</a></li><li><a href="xmas.html">照你的照片畫的聖誕卡通畫像｜本人、全家福、毛孩</a></li><li><a href="face.html">傳 3 張照片，看懂你的臉型、適合的髮型與顏色</a></li><li><a href="goat-pets.html">羊年毛孩拜年圖免費下載：狗狗、貓咪 12 款新年圖（2027）</a></li><li><a href="calendar2027.html">2027 行事曆免費下載（民國 116 年）一頁式 A4</a></li><li><a href="tools/shopee.html">蝦皮實拿利潤計算器（2026/12/11 新制）</a></li><li><a href="tools/roas.html">廣告有沒有賺？ROAS、損益兩平試算（免費）</a></li><li><a href="tools/excel.html">Excel 資料整理小工具（免費）：拆欄、轉置、多列併一行、擷取文字</a></li><li><a href="tools/adcheck.html">醫美廣告用語檢查器（免費）</a></li></ul>
+  <ul><li><a href="stickers-cny.html">用你或毛孩的照片做拜年 LINE 貼圖｜2027 春節</a></li><li><a href="stickers.html">用你的照片做專屬 LINE 貼圖</a></li><li><a href="xmas.html">照你的照片畫的聖誕卡通畫像｜本人、全家福、毛孩</a></li><li><a href="face.html">傳 3 張照片，看懂你的臉型、適合的髮型與顏色</a></li><li><a href="shopee-manual.html">蝦皮賣場 AI 員工手冊代建｜AI 寫好上架表，最後一鍵你按</a></li><li><a href="goat-pets.html">羊年毛孩拜年圖免費下載：狗狗、貓咪 12 款新年圖（2027）</a></li><li><a href="calendar2027.html">2027 行事曆免費下載（民國 116 年）一頁式 A4</a></li><li><a href="tools/shopee.html">蝦皮實拿利潤計算器（2026/12/11 新制）</a></li><li><a href="tools/roas.html">廣告有沒有賺？ROAS、損益兩平試算（免費）</a></li><li><a href="tools/excel.html">Excel 資料整理小工具（免費）：拆欄、轉置、多列併一行、擷取文字</a></li><li><a href="tools/adcheck.html">醫美廣告用語檢查器（免費）</a></li></ul>
   <p><a href="all.html">看全部工具與文章</a></p>
 </div></section>
 
@@ -101,6 +101,12 @@ label{display:grid;gap:6px;font-size:15px}input,select,textarea{font:inherit;pad
 <script>
 const API = "https://raresoul-pay.deepgill1004.workers.dev";
 const q = new URLSearchParams(location.search);
+const SM = q.get("utm_campaign") === "shopee-manual";
+if (SM) {
+  const f = document.getElementById("f"); f.plan.value = "automation";
+  document.querySelector("#apply h2").textContent = "問問看：蝦皮賣場 AI 員工手冊";
+  f.url.closest("label").firstChild.textContent = "賣場連結（選填）"; f.note.closest("label").firstChild.textContent = "你賣什麼、大概幾個商品、最想先交給 AI 的一件事";
+}
 document.getElementById("f").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target), m = document.getElementById("m");
@@ -112,7 +118,7 @@ document.getElementById("f").addEventListener("submit", async (e) => {
     const r = await fetch(API + "/api/apply", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) });
     const d = await r.json();
     if (!r.ok || !d.ok) throw new Error(d.error || "送出失敗");
-    e.target.reset(); m.textContent = "收到了！我們會在 1 個工作天內寄樣品到您的信箱。";
+    e.target.reset(); m.textContent = SM ? "收到了！我們會在 1 個工作天內回信，告訴你做不做得到，這一步不收費。" : "收到了！我們會在 1 個工作天內寄樣品到您的信箱。";
   } catch (err) { m.textContent = err.message + "，請稍後再試，或直接寫信到 deepgill1004@yahoo.com.tw"; }
 });
 </script>

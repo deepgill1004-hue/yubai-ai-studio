@@ -8,7 +8,7 @@
 
 - [醫美廣告用語檢查器（免費）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/adcheck.html)：貼上醫美診所的貼文，自動標出保證療效、最、術前術後對比、優惠價這類常見醫療廣告紅線用語，並給可以改用的說法。免費、不用註冊，文字不會傳出你的瀏覽器。
 - [Excel 資料整理小工具（免費）：拆欄、轉置、多列併一行、擷取文字](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/excel.html)：從 Excel 複製一段資料貼上，一鍵把一格拆成多欄或多列、行列轉置、同一個名字的多列併成一行、從字串擷取數字或括號裡的字，結果直接貼回 Excel。免費、不用註冊，資料不會傳出你的瀏覽器。
-- [蝦皮實拿利潤計算器（2026/12/11 新制）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/shopee.html)：輸入售價、成本、分類費率，算出蝦皮成交手續費、促銷檔期加收、金流與系統處理費、蝦幣回饋活動服務費之後，你這一筆實際拿到多少、利潤率多少、售價至少要訂多少才不虧。費率照蝦皮賣家幫助中心官方公告。
+- [蝦皮實拿利潤計算器（2026/12/11 新制）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/shopee.html)：輸入售價、成本、分類費率，算出扣掉蝦皮成交手續費、促銷檔期加收、免運專案方案一或方案二、金流與系統處理費之後，你這一筆實際拿到多少、利潤率多少、售價至少要訂多少才不虧。費率和 2027 年 3 月前的檔期日照蝦皮官方公告。
 - [廣告有沒有賺？ROAS、損益兩平試算（免費）](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/roas.html)：填廣告花費、訂單數、客單價、毛利率，直接算出 ROAS、每張訂單的廣告成本、損益兩平的 ROAS，還有扣掉廣告費之後這一波是賺還是賠、還差幾張單才打平。資料只在你的瀏覽器裡算，不會送出。
 - [我的公司違法嗎？勞基法 1 分鐘自我檢查](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/laborcheck.html)：免費、不用登入、不收資料：勾選你在公司遇到的事，1 分鐘看出哪幾件依勞動基準法可能有問題，附條文原文連結和下一步。業績扣薪、加班費、責任制、調職、離職賠錢、競業條款都能查。
 - [醫美出事了，下一步怎麼辦？1 分鐘自我檢查](https://deepgill1004-hue.github.io/yubai-ai-studio/tools/disputecheck.html)：免費、不用登入、不收資料：勾選你遇到的狀況（術後異常、拿不到病歷、退費被拖、診所不回），1 分鐘看出依法規可以先做哪一步、要先留什麼證據，附全國法規資料庫條文連結。
@@ -35,6 +35,7 @@
 
 ## 客製服務
 
+- [蝦皮賣場 AI 員工手冊代建](https://deepgill1004-hue.github.io/yubai-ai-studio/shopee-manual.html)：幫蝦皮賣家寫一本給 AI 看的員工手冊（規則、商品主檔、4 份做事說明書、批次上架表範本），放進賣家自己的 Claude 專案使用。AI 整理商品、算平日和檔期日各實拿多少、填批次上架表，上架由賣家自己按，不需要蝦皮帳號密碼。固定價 NT$3,600，每月更新 NT$800 可以不訂。頁面附假商品的實跑結果和檢查項目。
 - [用你的照片做專屬 LINE 貼圖](https://deepgill1004-hue.github.io/yubai-ai-studio/stickers.html)：上傳一張你自己的照片，選 Q 版、日系水彩或美式粗線三種畫風，做成可以直接上架 LINE Creators Market 的專屬貼圖。8 張 NT$399 起，先看預覽再付款。
 - [傳 3 張照片，看懂你的臉型、適合的髮型與顏色](https://deepgill1004-hue.github.io/yubai-ai-studio/face.html)：上傳 3 張自然光照片，3 個工作天內收到你的臉型與五官量感分析、適合與不建議的髮型，以及個人色彩季型與用色建議。NT$299 起，全程線上。
 - [照你的照片畫的聖誕卡通畫像](https://deepgill1004-hue.github.io/yubai-ai-studio/xmas.html)：傳一張照片，照你的臉、髮型和毛孩的花色畫成聖誕卡通畫像，不是套版圖，附聖誕賀卡版本。先免費看預覽，滿意再付款：1 位 NT$299、全家最多 5 位 NT$499。12/21 前送照片，聖誕節前收到。
