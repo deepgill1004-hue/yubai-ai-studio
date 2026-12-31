@@ -35,7 +35,6 @@
 
 ## 客製服務
 
-- [蝦皮賣場 AI 員工手冊代建](https://deepgill1004-hue.github.io/yubai-ai-studio/shopee-manual.html)：幫蝦皮賣家寫一本給 AI 看的員工手冊（規則、商品主檔、4 份做事說明書、批次上架表範本），放進賣家自己的 Claude 專案使用。AI 整理商品、算平日和檔期日各實拿多少、填批次上架表，上架由賣家自己按，不需要蝦皮帳號密碼。固定價 NT$3,600，每月更新 NT$800 可以不訂。頁面附假商品的實跑結果和檢查項目。
 - [用你的照片做專屬 LINE 貼圖](https://deepgill1004-hue.github.io/yubai-ai-studio/stickers.html)：上傳一張你自己的照片，選 Q 版、日系水彩或美式粗線三種畫風，做成可以直接上架 LINE Creators Market 的專屬貼圖。8 張 NT$399 起，先看預覽再付款。
 - [傳 3 張照片，看懂你的臉型、適合的髮型與顏色](https://deepgill1004-hue.github.io/yubai-ai-studio/face.html)：上傳 3 張自然光照片，3 個工作天內收到你的臉型與五官量感分析、適合與不建議的髮型，以及個人色彩季型與用色建議。NT$299 起，全程線上。
 - [照你的照片畫的聖誕卡通畫像](https://deepgill1004-hue.github.io/yubai-ai-studio/xmas.html)：傳一張照片，照你的臉、髮型和毛孩的花色畫成聖誕卡通畫像，不是套版圖，附聖誕賀卡版本。先免費看預覽，滿意再付款：1 位 NT$299、全家最多 5 位 NT$499。12/21 前送照片，聖誕節前收到。
